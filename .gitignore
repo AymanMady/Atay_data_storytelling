@@ -1,0 +1,21 @@
+# Dépendances et caches
+node_modules/
+__pycache__/
+*.pyc
+.venv/
+
+# Vercel
+.vercel/
+
+# Sorties temporaires des outils QA
+tools/qa/out/
+
+# Système / éditeur
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# Secrets
+.env
+.env.*

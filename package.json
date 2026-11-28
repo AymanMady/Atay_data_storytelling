@@ -1,0 +1,20 @@
+{
+  "name": "atay-data-storytelling",
+  "version": "1.0.0",
+  "private": true,
+  "description": "ATAY — an interactive data-storytelling presentation on tea and sugar imports in Mauritania (2015–2025). Static site: HTML, CSS, vanilla JavaScript and D3.",
+  "homepage": "https://github.com/AymanMady/Atay_data_storytelling#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/AymanMady/Atay_data_storytelling.git"
+  },
+  "scripts": {
+    "start": "python3 -m http.server 8000",
+    "qa:install": "cd tools/qa && npm install",
+    "qa:check": "node tools/qa/check.js",
+    "screenshots": "node tools/qa/readme-shots.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

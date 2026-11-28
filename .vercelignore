@@ -1,0 +1,18 @@
+# Fichiers inutiles à la présentation en ligne : ils ne sont pas envoyés à Vercel.
+# (Le site ne charge que index.html, css/, js/, data/, assets/ et vendor/.)
+
+# Outils de développement (tests, captures, convertisseur PPTX, références ~120 Mo)
+tools/
+
+# Documentation et captures du README (restent dans le dépôt Git)
+docs/
+*.md
+
+# Divers
+.git/
+.gitignore
+node_modules/
+__pycache__/
+*.pyc
+.DS_Store
+.env*
