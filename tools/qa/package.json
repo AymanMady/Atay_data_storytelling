@@ -1,0 +1,7 @@
+{
+  "name": "atay-qa",
+  "private": true,
+  "description": "Outils de test visuel (dev uniquement) pour la présentation ATAY : captures Playwright, comparaison aux slides de référence.",
+  "version": "1.0.0",
+  "dependencies": { "playwright-core": "1.65.1" }
+}

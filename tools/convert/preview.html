@@ -1,0 +1,109 @@
+<!doctype html>
+<!--
+  Harnais de fidélité INDÉPENDANT du moteur (agent E) : charge les polices, css/components.css et UN squelette
+  de slide avec un faux ATAY.defineSlide, puis met la slide dans son état final (1920 x 1080, fond blanc).
+
+  Paramètres :  ?slide=<id>  [&step=<n>]  [&lo=1]
+     step    état à afficher (slides avec étapes) ; par défaut : état final()
+     lo      mode de DIAGNOSTIC : ajoute lo_quirks.css (défauts du rendu LibreOffice : bitmaps tournés, dégradés de
+             groupes tournés, saut de ligne) et lo_text.css (décalage vertical du texte propre à LibreOffice).
+             Sert à prouver que l'écart restant avec tools/reference/slides/ref-NN.png vient de LibreOffice.
+
+  Utilisé par render.js ; peut aussi s'ouvrir à la main dans Chrome (double-clic, file://).
+-->
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>ATAY — harnais de fidélité</title>
+<base href="../../">
+<style>
+  @font-face { font-family: 'Vidaloka';   src: url('assets/fonts/vidaloka-regular.woff2') format('woff2');    font-weight: 400; font-display: block; }
+  @font-face { font-family: 'Work Sans';  src: url('assets/fonts/work-sans-regular.woff2') format('woff2');   font-weight: 400; font-display: block; }
+  @font-face { font-family: 'Work Sans';  src: url('assets/fonts/work-sans-medium.woff2') format('woff2');    font-weight: 500; font-display: block; }
+  @font-face { font-family: 'Work Sans';  src: url('assets/fonts/work-sans-bold.woff2') format('woff2');      font-weight: 700; font-display: block; }
+  @font-face { font-family: 'Oswald';     src: url('assets/fonts/oswald-bold.woff2') format('woff2');         font-weight: 700; font-display: block; }
+  html, body { margin: 0; padding: 0; background: #fff; overflow: hidden; }
+  .slide { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; overflow: hidden; background: #fff; }
+</style>
+</head>
+<body>
+<script>
+(function () {
+  'use strict';
+  const q = new URLSearchParams(location.search);
+  const id = q.get('slide');
+  const stepParam = q.get('step');
+  const lo = q.get('lo') === '1';
+  const errors = (window.__errors = []);
+  window.addEventListener('error', (e) => errors.push(String(e.message || e)));
+
+  // Faux « moteur » : juste de quoi exécuter defineSlide / create / final.
+  const ATAY = (window.ATAY = { data: {}, notes: {}, __def: null });
+  ATAY.defineSlide = function (def) { ATAY.__def = def; };
+
+  function load(src) {
+    return new Promise((res, rej) => {
+      const s = document.createElement('script');
+      s.src = src; s.onload = res; s.onerror = () => rej(new Error('script introuvable : ' + src));
+      document.head.appendChild(s);
+    });
+  }
+
+  async function main() {
+    // manifeste -> fichier de la slide
+    await load('tools/convert/manifest.js');
+    const entry = window.__CONVERT_MANIFEST.find((m) => m.id === id);
+    if (!entry) throw new Error('slide inconnue : ' + id);
+
+    const link = document.createElement('link');
+    link.rel = 'stylesheet'; link.href = 'css/components.css';
+    const cssLoaded = new Promise((res, rej) => { link.onload = res; link.onerror = () => rej(new Error('components.css introuvable')); });
+    document.head.appendChild(link);
+    await cssLoaded;
+    await load(entry.file);
+    const def = ATAY.__def;
+    if (!def || def.id !== id) throw new Error('defineSlide n\'a pas enregistré ' + id);
+
+    const st = document.createElement('style');
+    st.textContent = def.css || '';
+    document.head.appendChild(st);
+    if (lo) {                                   // diagnostic : défauts du rendu de référence LibreOffice
+      for (const f of ['tools/convert/lo_quirks.css', 'tools/convert/lo_text.css']) {
+        const l = document.createElement('link');
+        l.rel = 'stylesheet'; l.href = f;
+        await new Promise((res) => { l.onload = res; l.onerror = res; document.head.appendChild(l); });   // lo_text.css peut manquer
+      }
+    }
+
+    const root = document.createElement('section');
+    root.className = 'slide'; root.id = 'slide-' + def.id; root.setAttribute('data-id', def.id);
+    document.body.appendChild(root);
+
+    const noop = () => {};
+    const ctx = {
+      id: def.id, root, stage: { w: 1920, h: 1080 }, d3: window.d3, data: ATAY.data, kit: {}, anim: {}, charts: {},
+      config: {}, reduced: true, step: 0, steps: def.steps || 0,
+      go: noop, next: noop, prev: noop,
+      timer: (fn, ms) => setTimeout(fn, ms), raf: (fn) => requestAnimationFrame(fn),
+      tooltip: { show: noop, move: noop, hide: noop }, announce: noop,
+    };
+    const inst = def.create(ctx) || {};
+    if (inst.enter) inst.enter({ animate: false, instant: true });
+    const stepN = stepParam === null ? null : parseInt(stepParam, 10);
+    if (stepN !== null && inst.step) inst.step(stepN, { animate: false });
+    else if (inst.final) inst.final();
+
+    // attendre polices + images
+    await Promise.all(['400 20px Vidaloka', '400 20px "Work Sans"', '500 20px "Work Sans"', '700 20px "Work Sans"', '700 20px Oswald']
+      .map((f) => document.fonts.load(f)));
+    await document.fonts.ready;
+    await Promise.all(Array.from(document.images).map((im) => (im.decode ? im.decode().catch(noop) : Promise.resolve())));
+    await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
+    document.body.dataset.ready = '1';
+  }
+
+  main().catch((e) => { errors.push(String(e && e.stack || e)); document.body.dataset.ready = 'error'; });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,377 @@
+/* ==========================================================================================
+   ATAY — components.css : composants partagés des slides (scène 1920 x 1080 px)
+   ------------------------------------------------------------------------------------------
+   FICHIER GÉNÉRÉ par tools/convert/pptx2slides.py à partir de quatre sources :
+     tools/convert/components_head.css     ce commentaire (l'index des parties 2 et 3 est calculé)
+     tools/convert/components_roles.css    partie 1 : rôles                       (écrit à la main)
+     (calculé)                             parties 2 et 3 : géométrie et typographie IDENTIQUES d'une slide à l'autre
+     tools/convert/components_harvest.css  partie 4 : composants HARVEST génériques (écrit à la main)
+   Pour modifier une slide, éditer le `css` de son fichier js/slides/NN-<id>.js (le CSS propre à une slide ne va jamais ici,
+   ARCHITECTURE.md §12). Pour modifier ce fichier : éditer la source ci-dessus puis `python tools/convert/pptx2slides.py
+   --no-assets --no-harvest` (un fichier modifié à la main n'est jamais écrasé sans --force : il serait alors ignoré).
+
+   Conventions des squelettes Canva
+   * tout est en position:absolute dans la scène, dans l'ordre d'empilement du PPTX ;
+   * une classe de RÔLE (partie 1) porte les règles structurelles ; une classe de NOM (parties 2, ex. verre-label) porte la géométrie ;
+   * rotation / miroir statiques : propriétés CSS `rotate` et `scale` ; `transform` reste LIBRE pour les animations (data-anim, data-loop) ;
+   * tous les sélecteurs sont préfixés `.slide` (la racine de chaque slide) ; couleurs du PPTX : olive #648B33, vert profond #05602D.
+
+   ── PARTIE 1 : RÔLES (une classe de rôle par élément ; usage : <div class="block block-olive ma-classe">) ───────────────────
+   .tx            boîte de texte (position absolue, sans marge) ; la police, la taille et la couleur viennent d'une classe .ts-*
+   .leaf          feuille verte détourée (assets/img/leaf.webp), posée en coin, souvent rognée par le bord, pivotée (rotate / scale)
+   .glass         verre de thé détouré (assets/img/glass.webp) ; en <div class="glass"> = fenêtre rognante pour l'image intérieure
+   .swirl .wave   tracés SVG décoratifs de la slide Plan (assets/svg/)
+   .block         BLOC OLIVE : rectangle #648B33 dont un ou plusieurs coins sont très arrondis (rayon dans la géométrie), collé à un bord
+   .frame         CADRE : bordure 4 px olive, fond transparent, rayon dans la géométrie (cadre des slides « verre », grille R2)
+   .photo         PHOTO ARRONDIE : fenêtre rognante (overflow:hidden, rayon) ; l'<img> intérieure est dimensionnée en % (fillRect du PPTX)
+   .cover         photo plein cadre (1920 x 1080) ;  .overlay .veil  voiles en dégradé olive (pointer-events: none)
+   .chart-slot    FENÊTRE du graphique d'origine (PNG provisoire) : sera remplacée par .chart-zone (partie 4) pour les graphiques D3
+   .chart-stack   empile deux .chart-slot (fondu enchaîné, slide the-importations)
+   .card .pill .knob .tag   carte vert profond, pastille, rond, étiquette de la couverture (fond posé par la géométrie de la slide)
+   .rule          filet (ligne) : épaisseur et couleur dans la géométrie
+   Classes sémantiques ajoutées aux rôles pour le ciblage : .title .subtitle .body (textes), .block-olive .block-green (blocs).
+
+   ── PARTIES 2 ET 3 : géométrie et typographie mutualisées (calculées ; la liste ci-dessous donne les slides qui les utilisent) ──
+   Famille « verre » : slides des trois verres (verre-1, verre-2, verre-3) : étiquette, question, cadre, verre, bloc, feuille
+     .verre-label             verre-1, verre-2, verre-3
+     .verre-frame             verre-1, verre-2, verre-3
+     .verre-glass             verre-1, verre-2, verre-3
+     .verre-glass > img       verre-1, verre-2, verre-3
+     .verre-block-br          verre-1, verre-2, verre-3
+     .verre-leaf-b            verre-1, verre-2, verre-3
+     .verre-question          verre-1, verre-2, verre-3
+   Famille « hist » : slides de l'histoire du thé (histoire-intro à histoire-5) : photo, voile olive, titre, texte
+     .hist-photo              histoire-intro, histoire-1, histoire-2, histoire-3, histoire-4, histoire-5
+     .hist-overlay            histoire-intro, histoire-1, histoire-2, histoire-3, histoire-4, histoire-5
+   Famille « courbe » : slides à courbe en coin (the-importations, the-cafe) : bloc gauche, feuille droite, titre
+     .courbe-block-l          the-importations, the-cafe
+     .courbe-leaf-r           the-importations, the-cafe
+   Famille « haut » : slides à bloc en haut à droite (the-kg-hab, sucre-importations) : bloc, feuille, titre, fenêtre du graphique
+     .haut-block-tr           the-kg-hab, sucre-importations
+     .haut-title              the-kg-hab, sucre-importations
+     .haut-leaf-tl            the-kg-hab, sucre-importations
+     .haut-chart-slot > img   the-kg-hab, sucre-importations
+   Famille « duo » : slides à deux feuilles (fournisseurs, prix-2020, facture, miroir, budgets, diabete) : feuilles, titre
+     .duo-leaf-bl             fournisseurs, prix-2020, facture, miroir, budgets, diabete
+     .duo-leaf-r              fournisseurs, prix-2020, facture, miroir, budgets, diabete
+   Typographie (classe .ts-* : police, taille, interligne, couleur, alignement ; valeurs du PPTX, pt x 4/3 = px) :
+     .ts-verre-label          verre-1, verre-2, verre-3
+     .ts-verre-question       verre-1, verre-2, verre-3
+     .ts-hist-title           histoire-intro, histoire-1, histoire-3, histoire-4, histoire-5
+     .ts-hist-body            histoire-1, histoire-2, histoire-3, histoire-4, histoire-5
+     .ts-slide-title          the-importations, the-cafe, the-kg-hab, sucre-importations
+     .ts-slide-title-2        fournisseurs, prix-2020, facture, miroir, budgets, diabete
+
+   ── PARTIE 4 : COMPOSANTS HARVEST GÉNÉRIQUES (slides nouvelles ; recettes R1-R5 : tools/reference/harvest_recipes/README.md) ──
+   Typographie    .hv-title (Vidaloka 80 px ; .hv-title--xl 116 px) · .hv-hero (208 px, blanc) · .hv-text (Work Sans 22 px) ·
+                  .hv-item-title (Work Sans 500 30 px) · .hv-num (Work Sans 700 64 px, blanc)
+   Navigation     .hv-nav > .hv-nav-brand + .hv-nav-links > .hv-nav-link (.is-current : verre courant) ; .hv-nav--light ; .hv-nav--brand-left
+   Panneau olive  .hv-panel (.hv-panel--round) · .hv-kpi (.hv-kpi--accent sur fond clair) · .hv-kpi-label · .hv-points > .hv-point > .hv-point-num + .hv-point-text
+   Graphique      .hv-chart-card (carte blanche arrondie) · .chart-zone (conteneur du SVG D3, sans rognage, svg 100 %)
+   Photos         .hv-photo (> img, rayon --hv-r, cadrage --hv-pos, « cover ») · .hv-bg-photo (plein cadre) · .hv-veil (dégradé olive) · .hv-veil--flat
+   Cartes         .hv-card (vert profond, rayon 30, texte centré)
+   Grille R2      .hv-grid > .hv-grid-cells > .hv-cell (2 x 2 ; .hv-grid--3 = 3 colonnes) · .hv-rule (filet olive)
+   Fond olive     .slide.hv-olive-bg · .hv-frame--white (cadre blanc : .frame + .hv-frame--white)
+   ========================================================================================== */
+
+/* ---- 1. Rôles ---------------------------------------------------------------------------- */
+.slide .tx { position: absolute; margin: 0; padding: 0; }
+.slide .tx p { margin: 0; }
+
+.slide .leaf, .slide .glass, .slide .swirl, .slide .wave {
+  position: absolute; display: block; max-width: none; pointer-events: none;
+  user-select: none; -webkit-user-drag: none;
+}
+.slide .block, .slide .frame, .slide .photo, .slide .overlay, .slide .veil, .slide .cover,
+.slide .chart-slot, .slide .card, .slide .pill, .slide .knob, .slide .tag, .slide .rule {
+  position: absolute; box-sizing: border-box;
+}
+.slide .block { background: #648B33; }                       /* bloc olive, un coin très arrondi, collé à un bord */
+.slide .frame { border: 4px solid #648B33; }                 /* cadre olive des slides « verre » (rayon dans la géométrie) */
+.slide .photo, .slide .cover, .slide .chart-slot, .slide div.glass { overflow: hidden; }
+.slide .photo > img, .slide .cover > img, .slide .chart-slot > img, .slide div.glass > img {
+  position: absolute; display: block; max-width: none;       /* image recadrée dans sa fenêtre (fillRect du PPTX) */
+}
+.slide .veil, .slide .overlay, .slide .cover { pointer-events: none; }
+.slide .chart-stack { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; pointer-events: none; }
+.slide .chart-stack .chart-slot { pointer-events: auto; }
+
+/* Fondu enchaîné des deux graphiques d'origine (slide the-importations, étape 1 = ajout du café) */
+.slide .chart-stack .chart-slot-cafe { opacity: 0; }
+.slide .chart-stack .chart-slot-base, .slide .chart-stack .chart-slot-cafe { transition: opacity 700ms cubic-bezier(.65, 0, .35, 1); }
+.slide .chart-stack.is-cafe .chart-slot-cafe { opacity: 1; }
+.slide .chart-stack.is-cafe .chart-slot-base { opacity: 0; }
+.slide .chart-stack.instant .chart-slot-base, .slide .chart-stack.instant .chart-slot-cafe { transition: none; }
+
+/* ---- 2. Géométrie mutualisée (identique d'une slide à l'autre) -------------------------- */
+.slide .verre-label { left:196.41px; top:648.38px; width:920.76px; margin-top:-4.2px; }
+.slide .verre-frame { left:194.41px; top:187.44px; width:1180.4px; height:383.94px; border-radius:13.57px; }
+.slide .verre-glass { left:1072.73px; top:87px; width:376.11px; height:584.81px; rotate:4.26deg; border-radius:21.57px; }
+.slide .verre-glass > img { left:-0.575%; top:0%; width:101.15%; height:100%; }
+.slide .verre-block-br { left:1653.78px; top:859.1px; width:305.94px; height:273.45px; border-radius:37.07px; }
+.slide .verre-leaf-b { left:905.49px; top:852.5px; width:116.2px; height:152.4px; rotate:-29.27deg; }
+.slide .verre-question { left:214.95px; top:251.1px; width:965.34px; margin-top:-3.6px; }
+.slide .hist-photo { left:168.81px; top:181.61px; width:1582.38px; height:716.77px; border-radius:15.17px; }
+.slide .hist-overlay { left:168.81px; top:181.61px; width:1327.49px; height:716.77px; border-radius:4.39px; background:linear-gradient(270deg, rgba(100,139,51,0) 0%, rgba(100,139,51,0.71) 50%, #648B33 100%); }
+.slide .courbe-block-l { left:-101.65px; top:337.2px; width:324px; height:324px; border-radius:35px; }
+.slide .courbe-leaf-r { left:1683.39px; top:279.77px; width:341.23px; height:447.52px; rotate:23.65deg; }
+.slide .haut-block-tr { left:1672.54px; top:-114.44px; width:324px; height:324px; border-radius:35px; }
+.slide .haut-title { left:272.81px; top:113px; width:1336.04px; margin-top:-2.56px; }
+.slide .haut-leaf-tl { left:-100.46px; top:-1.89px; width:341.23px; height:447.52px; rotate:23.65deg; scale:-1 1; }
+.slide .haut-chart-slot > img { left:0%; top:0%; width:100%; height:100%; }
+.slide .duo-leaf-bl { left:-93.24px; top:770.87px; width:341.23px; height:447.52px; rotate:23.65deg; scale:-1 1; }
+.slide .duo-leaf-r { left:1674.16px; top:551.91px; width:116.2px; height:152.4px; rotate:23.65deg; }
+
+/* ---- 3. Typographie (valeurs du PPTX : pt x 4/3 = px) ---------------------------------- */
+.slide .ts-verre-label { font-family:'Vidaloka', serif; font-size:116.29px; line-height:130.25px; color:#000000; }
+.slide .ts-verre-question { font-family:'Vidaloka', serif; font-size:99.52px; line-height:111.47px; color:#000000; }
+.slide .ts-hist-title { font-family:'Vidaloka', serif; font-size:116.29px; line-height:130.25px; color:#FFFFFF; }
+.slide .ts-hist-body { font-family:'Work Sans', sans-serif; font-size:38.65px; line-height:54.12px; color:#FFFFFF; }
+.slide .ts-slide-title { font-family:'Vidaloka', serif; font-size:70.96px; line-height:79.48px; color:#000000; }
+.slide .ts-slide-title-2 { font-family:'Vidaloka', serif; font-size:70.96px; line-height:79.48px; color:#000000; text-align:center; }
+
+/* ---- 4. Composants HARVEST génériques (écrits à la main : tools/convert/components_harvest.css) ----------
+   Pour les slides NOUVELLES (canva: null) dessinées dans le style des modèles HARVEST (recettes R1-R5 :
+   tools/reference/harvest_recipes/README.md). Ils portent l'APPARENCE (couleurs, rayons, typographie, filets) ;
+   la POSITION et la taille de chaque bloc sont posées par le CSS de la slide (#slide-<id> .xxx { left; top; width; height }).
+   Variables : celles de tokens.css, avec une valeur de repli (le harnais tools/convert/preview.html ne charge pas tokens.css).
+   Réglages par variable CSS, posée sur l'élément ou sur la slide : --hv-title-size, --hv-kpi-size, --hv-num-col, --hv-r (rayon d'une photo),
+   --hv-pos (cadrage d'une photo : object-position, ex. « 50% 85% »). */
+
+/* Typographie */
+.slide .hv-title      { margin: 0; font: 400 var(--hv-title-size, 80px)/1.12 var(--font-title, 'Vidaloka', serif); color: #000; }
+.slide .hv-title--xl  { --hv-title-size: 116.29px; line-height: 1.12; }          /* titre de recette HARVEST (116 / 130 px) */
+.slide .hv-hero       { margin: 0; font: 400 208.73px/233.79px var(--font-title, 'Vidaloka', serif); color: #fff; text-align: center; }
+.slide .hv-text       { margin: 0; font: 400 22px/1.4 var(--font-text, 'Work Sans', sans-serif); color: inherit; }
+.slide .hv-item-title { margin: 0; font: 500 29.57px/1.4 var(--font-text, 'Work Sans', sans-serif); color: #000; text-align: center; }
+.slide .hv-num        { margin: 0; font: 700 64px/1 var(--font-text, 'Work Sans', sans-serif); color: #fff; }
+
+/* Navigation HARVEST adaptée (barre de 130 px ; ligne de base y = 66) : marque au centre (comme le modèle), liens à droite.
+   <nav class="hv-nav"><span class="hv-nav-brand">ATAY</span>
+     <span class="hv-nav-links"><a class="hv-nav-link is-current" data-go="verre-1">1er verre</a>…</span></nav>
+   .is-current = verre de la section courante (vert profond + soulignement olive qui se dessine) ; .hv-nav--light = fond olive / photo ;
+   .hv-nav--brand-left = marque à gauche (x = 108). */
+.slide .hv-nav { position: absolute; left: 0; top: 0; width: 1920px; height: 130px; z-index: 20; pointer-events: none; }
+.slide .hv-nav > * { pointer-events: auto; }
+.slide .hv-nav-brand { position: absolute; left: 865.55px; top: 46.05px; width: 188.89px; text-align: center; white-space: nowrap;
+  font: 700 28px/39.2px var(--font-text, 'Work Sans', sans-serif); color: var(--deep, #05602D); }
+.slide .hv-nav--brand-left .hv-nav-brand { left: 108px; text-align: left; }
+.slide .hv-nav-links { position: absolute; right: 108px; top: 46.06px; display: flex; gap: 72px; }
+.slide .hv-nav-link { position: relative; margin: 0; padding: 0; border: 0; background: none; text-decoration: none; cursor: pointer; white-space: nowrap;
+  font: 700 28px/39.2px var(--font-text, 'Work Sans', sans-serif); color: #000; }
+.slide .hv-nav-link::after { content: ""; position: absolute; left: 0; right: 0; bottom: -8px; height: 4px; border-radius: 2px;
+  background: var(--olive, #648B33); transform: scaleX(0); transform-origin: 0 50%; transition: transform .6s cubic-bezier(.22, .8, .2, 1); }
+.slide .hv-nav-link.is-current { color: var(--deep, #05602D); }
+.slide .hv-nav-link.is-current::after, .slide .hv-nav-link:hover::after, .slide .hv-nav-link:focus-visible::after { transform: scaleX(1); }
+.slide .hv-nav--light .hv-nav-brand, .slide .hv-nav--light .hv-nav-link { color: #fff; }
+.slide .hv-nav--light .hv-nav-link::after { background: #fff; }
+
+/* Panneau olive (R1) : rayon 12 (modèle : 10,65), texte blanc. Contenu : KPI puis points numérotés 01 / 02 / 03. */
+.slide .hv-panel { position: absolute; box-sizing: border-box; background: var(--olive, #648B33); color: #fff; border-radius: 12px; padding: 40px 56px; }
+.slide .hv-panel--round { border-radius: 24px; }
+.slide .hv-kpi { margin: 0; font: 400 var(--hv-kpi-size, 96px)/1.05 var(--font-title, 'Vidaloka', serif); color: #fff; }   /* blanc sur olive (contraste 4:1) */
+.slide .hv-kpi--accent { color: var(--accent, #B9782D); }                       /* orange « chiffre à retenir » : fonds CLAIRS seulement (3,6:1 sur blanc, 1,1:1 sur olive) */
+.slide .hv-kpi-label { margin: 0; font: 500 26px/1.3 var(--font-text, 'Work Sans', sans-serif); color: #fff; }
+.slide .hv-points { display: grid; row-gap: 34px; }
+.slide .hv-point { display: grid; grid-template-columns: var(--hv-num-col, 115px) 1fr; align-items: start; color: #fff; }
+.slide .hv-point-num { font: 700 64px/1 var(--font-text, 'Work Sans', sans-serif); color: #fff; }
+.slide .hv-point-text { margin: 0; font: 400 22px/1.4 var(--font-text, 'Work Sans', sans-serif); color: #fff; }
+
+/* Carte blanche arrondie portant un graphique (R1 : à la place de la photo) + zone du graphique (D3 / SVG, sans rognage) */
+.slide .hv-chart-card { position: absolute; box-sizing: border-box; background: #fff; border-radius: 24px;
+  box-shadow: 0 12px 34px rgba(5, 40, 20, .12), 0 2px 6px rgba(5, 40, 20, .06); }
+.slide .chart-zone { position: absolute; box-sizing: border-box; overflow: visible; }
+.slide .chart-zone > svg { display: block; width: 100%; height: 100%; overflow: visible; }
+
+/* Photo arrondie (R1, R2, R3) : rayon 20 (modèle : 14 à 25), image recadrée en « cover » (cadrage : --hv-pos) */
+.slide .hv-photo { position: absolute; box-sizing: border-box; overflow: hidden; border-radius: var(--hv-r, 20px); }
+.slide .hv-photo > img { position: absolute; left: 0; top: 0; width: 100%; height: 100%; display: block; object-fit: cover; object-position: var(--hv-pos, 50% 50%); max-width: none; }
+
+/* Carte vert profond (R4) : rayon 30, titre blanc centré */
+.slide .hv-card { position: absolute; box-sizing: border-box; background: var(--deep, #05602D); color: #fff; border-radius: 30px; padding: 56px 64px; text-align: center; }
+.slide .hv-card .hv-title { color: #fff; }
+.slide .hv-card .hv-text { color: #fff; }
+
+/* Voile olive sur photo plein cadre (R4) : transparent à gauche, olive plein à droite (91 % au milieu) */
+.slide .hv-veil { position: absolute; pointer-events: none; background: linear-gradient(90deg, rgba(100, 139, 51, 0) 0%, rgba(100, 139, 51, .91) 50%, #648B33 100%); }
+.slide .hv-veil--flat { background: rgba(100, 139, 51, .85); }
+.slide .hv-bg-photo { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; overflow: hidden; }
+.slide .hv-bg-photo > img { position: absolute; left: 0; top: 0; width: 100%; height: 100%; display: block; object-fit: cover; max-width: none; }
+
+/* Grille encadrée (R2) : cadre olive 4 px (rayon 18,5), 2 x 2 cellules séparées par des filets olive de 4 px ; cellule = titre + texte centrés. */
+.slide .hv-grid { position: absolute; box-sizing: border-box; background: #fff; border: 4px solid var(--olive, #648B33); border-radius: 18.5px; padding: 68px 66px 68px 82px; }
+.slide .hv-grid-cells { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; width: 100%; height: 100%; }
+.slide .hv-cell { box-sizing: border-box; padding: 0 30px; text-align: center; }
+.slide .hv-cell:nth-child(odd) { border-right: 4px solid var(--olive, #648B33); }
+.slide .hv-cell:nth-child(-n+2) { border-bottom: 4px solid var(--olive, #648B33); }
+.slide .hv-grid--3 .hv-grid-cells { grid-template-columns: 1fr 1fr 1fr; grid-template-rows: 1fr; }           /* variante 3 colonnes (synthèse : trois verres) */
+.slide .hv-grid--3 .hv-cell { border-bottom: 0; border-right: 4px solid var(--olive, #648B33); }
+.slide .hv-grid--3 .hv-cell:last-child { border-right: 0; }
+.slide .hv-rule { position: absolute; background: var(--olive, #648B33); }                                     /* filet : poser width OU height = 4px */
+
+/* Cadre blanc sur fond olive (R5) et fond olive plein (racine de slide) */
+.slide .hv-frame--white { border-color: #fff; }
+.slide.hv-olive-bg { background: var(--olive, #648B33); }
+
+/* === HARVEST KIT === */
+/* ==========================================================================================
+   KIT HARVEST (js/slides/_shared-harvest.js) : mise en page et ambiance des recettes R1-R5 + navigation ATAY.
+   Écrit à la main (agent K) ; s'appuie sur les composants .hv-* ci-dessus (apparence) et ajoute les classes .h-* (zones, géométrie des recettes,
+   animations d'ambiance, survols). Géométrie : tools/reference/harvest_recipes/README.md (coordonnées du PPTX) ; adaptations ATAY : DESIGN.md.
+   Chaque recette est une <div class="h-scene h-rN"> plein cadre (1920 x 1080) ; une slide surcharge n'importe quelle zone dans son propre css :
+   #slide-<id> .h-title { left: …; top: … } (la spécificité d'un #id l'emporte). Les entrées sont posées par data-anim / data-fx (kit JS).
+   ========================================================================================== */
+
+.slide .h-scene { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; pointer-events: none; }
+.slide .h-scene > * { pointer-events: auto; }
+.slide .h-scene > :is(.h-block, .h-leaf, .h-veil, .h-frame, .h-source, .h-sub) { pointer-events: none; }
+.slide .h-scene :is(.h-title, .h-source, .h-kpi-label, .h-hero, .h-sub, .h-cell, .h-para, .h-point-text) { user-select: text; }
+
+/* ── Éléments communs ─────────────────────────────────────────────────────────────────────── */
+.slide .h-block { z-index: 1; will-change: auto; }
+.slide .h-leaf { position: absolute; z-index: 12; width: 341.23px; height: 447.52px; pointer-events: none; }
+.slide .h-leaf > img { display: block; width: 100%; height: 100%; max-width: none; }
+.slide .h-leaf--sm { width: 154px; height: 202px; }
+.slide .h-leaf--tl { left: -100.46px; top: -1.89px; rotate: 23.65deg; scale: -1 1; }                 /* coin haut-gauche : modèle R1 (rogne la 1re lettre) */
+.slide .h-leaf--tr { left: 1679.23px; top: -1.89px; rotate: -23.65deg; }
+.slide .h-leaf--bl { left: -93.24px; top: 770.87px; rotate: 23.65deg; scale: -1 1; }
+.slide .h-leaf--br { left: 1672px; top: 770.87px; rotate: -23.65deg; }
+.slide .h-leaf--sm.h-leaf--tl { left: 120px; top: 140px; }                                           /* petites feuilles : en retrait du bord (R5, dans le cadre) */
+.slide .h-leaf--sm.h-leaf--tr { left: 1660px; top: 140px; }
+.slide .h-leaf--sm.h-leaf--bl { left: 120px; top: 770px; }
+.slide .h-leaf--sm.h-leaf--br { left: 1660px; top: 770px; }
+
+.slide .h-title { position: absolute; z-index: 6; margin: 0; }
+.slide .h-title--right { text-align: right; }
+.slide .h-w { display: inline-block; }
+.slide .h-acc { color: var(--olive, #648B33); font-style: normal; }                                  /* mot-clé : olive (fond clair) */
+.slide .h-acc--orange { color: var(--accent, #B9782D); }                                               /* « le chiffre à retenir » : orange, fonds CLAIRS seulement */
+.slide .h-acc--deep { color: var(--deep, #05602D); }
+.slide .h-source { position: absolute; z-index: 6; margin: 0; font: 400 22px/1.3 var(--font-text, 'Work Sans', sans-serif); color: var(--text-soft, #5E5B52); }
+
+/* ── Navigation ATAY (hv-nav) : marque cliquable, liens-boutons, trait qui se dessine du côté d'où arrive la souris ─── */
+.slide .h-nav { z-index: 30; }
+.slide .h-nav .hv-nav-brand { display: block; margin: 0; padding: 0; border: 0; background: none; cursor: pointer; transition: translate .3s var(--ease-spring, cubic-bezier(.34, 1.56, .64, 1)), letter-spacing .35s var(--ease-out, ease); }
+.slide .h-nav .hv-nav-brand:hover, .slide .h-nav .hv-nav-brand:focus-visible { translate: 0 -2px; letter-spacing: .06em; }
+.slide .h-nav .hv-nav-link { transition: translate .3s var(--ease-spring, cubic-bezier(.34, 1.56, .64, 1)), color .25s ease; }
+.slide .h-nav .hv-nav-link:hover, .slide .h-nav .hv-nav-link:focus-visible { translate: 0 -2px; }
+.slide .h-nav .hv-nav-link::after { transform-origin: var(--ul-o, 0 50%); }
+.slide .h-nav .hv-nav-link:focus-visible, .slide .h-nav .hv-nav-brand:focus-visible { outline: 3px solid var(--olive, #648B33); outline-offset: 8px; border-radius: 6px; }
+.slide .hv-nav--light .hv-nav-link:focus-visible, .slide .hv-nav--light .hv-nav-brand:focus-visible { outline-color: #fff; }
+.slide .h-nav .hv-nav-link.is-current { cursor: default; }
+.slide .h-nav .hv-nav-link:not(.is-current):hover { color: var(--deep, #05602D); }
+.slide .hv-nav--light .hv-nav-link:not(.is-current):hover { color: #fff; }
+
+/* ── R1 · Graphique + panneau olive ─────────────────────────────────────────────────────── */
+.slide .h-r1 .h-title { left: 273px; top: 113px; width: 1390px; --hv-title-size: 71px; }
+.slide .h-r1 .h-block--behind { width: 324px; height: 324px; border-radius: 35px; }                    /* bloc décalé derrière le panneau (side) / la carte (wide), comme derrière la photo du modèle */
+.slide .h-r1--side .h-block--behind { left: 1553px; top: 265px; }
+.slide .h-r1--wide .h-block--behind { left: 1496px; top: 239px; }
+.slide .h-chart { z-index: 3; transition: box-shadow .35s ease; }
+.slide .h-chart:hover { box-shadow: 0 18px 46px rgba(5, 40, 20, .17), 0 3px 8px rgba(5, 40, 20, .07); }
+.slide .h-chart .chart-zone { inset: 24px; }
+.slide .h-panel { z-index: 3; display: flex; flex-direction: column; overflow: hidden; --hv-kpi-size: 88px; --hv-num-col: 108px; }
+.slide .h-kpi-box { flex: 0 0 auto; margin-bottom: 30px; }
+.slide .h-kpi { cursor: default; font-variant-numeric: tabular-nums; }
+.slide .h-kpi[data-count] { cursor: pointer; }
+.slide .h-kpi-label { margin-top: 8px; }
+.slide .h-points { flex: 1 1 auto; align-content: center; row-gap: 0; }
+.slide .h-point { position: relative; padding: 24px 0 24px; border-radius: 10px; cursor: pointer; transition: opacity .3s ease, background-color .3s ease; }
+.slide .h-point + .h-point::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 2px; background: rgba(255, 255, 255, .3); }
+.slide .h-point-num { transition: translate .35s var(--ease-spring, cubic-bezier(.34, 1.56, .64, 1)); }
+.slide .h-points:hover .h-point:not(:hover), .slide .h-points.has-pinned .h-point:not(.is-pinned) { opacity: .55; }
+.slide .h-points.has-pinned:hover .h-point.is-pinned { opacity: 1; }
+.slide .h-point:hover, .slide .h-point.is-pinned { background-color: rgba(255, 255, 255, .09); }
+.slide .h-point:hover .h-point-num, .slide .h-point.is-pinned .h-point-num { translate: 8px 0; }
+.slide .h-point:focus-visible { outline: 3px solid #fff; outline-offset: -3px; }
+
+.slide .h-r1--side .h-panel { left: 273px; top: 322px; width: 540px; height: 668px; padding: 44px 44px 36px 48px; }
+.slide .h-r1--side .h-chart { left: 853px; top: 322px; width: 959px; height: 668px; }
+.slide .h-r1--side .h-source { left: 273px; top: 1012px; width: 1539px; }
+.slide .h-r1--wide .h-chart { left: 273px; top: 296px; width: 1482px; height: 456px; }
+.slide .h-r1--wide .h-panel { left: 273px; top: 784px; width: 1482px; height: 216px; padding: 24px 48px; display: grid; grid-template-columns: 372px 1fr; column-gap: 28px; align-items: center; --hv-kpi-size: 80px; }
+.slide .h-r1--wide .h-kpi-box { margin: 0; }
+.slide .h-r1--wide .h-points { grid-auto-flow: column; grid-auto-columns: 1fr; column-gap: 0; }
+.slide .h-r1--wide .h-point { grid-template-columns: 1fr; row-gap: 6px; padding: 8px 30px; }
+.slide .h-r1--wide .h-point + .h-point::before { left: 0; right: auto; top: 10%; bottom: 10%; width: 2px; height: auto; }
+.slide .h-r1--wide .h-point-num { font-size: 40px; }
+.slide .h-r1--wide .h-point-text { font-size: 21px; }
+.slide .h-r1--wide .h-source { left: 273px; top: 1014px; width: 1482px; }
+
+/* ── R2 · Grille encadrée ───────────────────────────────────────────────────────────────── */
+.slide .h-r2 .h-title { left: 194.49px; top: 196.11px; width: 700px; }
+.slide .h-r2 .h-block--corner { left: -54px; top: 675.31px; width: 432.33px; height: 493.72px; border-radius: 26.23px; }
+.slide .h-r2 .h-photo--main { left: 194.49px; top: 487.97px; width: 511.49px; height: 374.68px; --hv-r: 24.77px; z-index: 3; }
+.slide .h-r2 .h-grid { left: 928.15px; top: 256.05px; width: 830.13px; height: 600.6px; border: 0; z-index: 3; }
+.slide .h-r2--wide .h-title { width: 520px; }
+.slide .h-r2--wide .h-grid { left: 756px; width: 1056px; padding: 60px 52px; }
+.slide .h-r2--nophoto .h-block--corner { top: 760px; }
+.slide .h-frame-svg { position: absolute; left: 0; top: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+.slide .h-grid .h-cells { position: relative; grid-template-columns: repeat(var(--cols, 2), 1fr); grid-template-rows: repeat(var(--rows, 2), 1fr); }
+.slide .h-grid .h-cells > .hv-cell.h-cell { border: 0; padding: 0 28px; display: flex; flex-direction: column; justify-content: center; gap: 14px; border-radius: 16px;
+  transition: background-color .3s ease, translate .35s var(--ease-out, ease); }
+.slide .h-grid .h-rule { position: absolute; margin: 0; pointer-events: none; }
+.slide .h-grid .h-rule--v { top: 0; bottom: 0; width: 4px; }
+.slide .h-grid .h-rule--h { left: 0; right: 0; height: 4px; }
+.slide .h-cell .hv-item-title { margin: 0; transition: color .3s ease; }
+.slide .h-cell .hv-text { margin: 0; }
+.slide .h-cell-kicker { margin: 0; font: 700 22px/1.2 var(--font-text, 'Work Sans', sans-serif); letter-spacing: .08em; text-transform: uppercase; color: var(--olive, #648B33); }
+.slide .h-cell-big { margin: 0; font: 400 64px/1.05 var(--font-title, 'Vidaloka', serif); color: var(--deep, #05602D); font-variant-numeric: tabular-nums; }
+.slide .h-cell:hover { background-color: rgba(100, 139, 51, .09); translate: 0 -3px; }
+.slide .h-cell:hover .hv-item-title { color: var(--deep, #05602D); }
+.slide .h-cell.is-link { cursor: pointer; }
+.slide .h-cell.is-link:focus-visible { outline: 3px solid var(--olive, #648B33); outline-offset: -3px; }
+.slide .h-cell.is-link .hv-text::after { content: "\00a0→"; color: var(--olive, #648B33); font-weight: 700; display: inline-block; width: 0; overflow: visible; white-space: nowrap; opacity: 0; translate: -8px 0; transition: opacity .3s ease, translate .35s var(--ease-out, ease); }
+.slide .h-cell.is-link:hover .hv-text::after { opacity: 1; translate: 0 0; }
+
+/* ── Photos arrondies (R1-R3) : survol = zoom et déplacement inverse du pointeur (kit JS : --hx / --hy) ────────── */
+.slide .h-photo { z-index: 3; box-shadow: 0 10px 30px rgba(5, 40, 20, .1); transition: box-shadow .35s ease, translate .4s var(--ease-out, ease); }
+.slide .h-photo > img, .slide .h-bg > img { translate: var(--hx, 0) var(--hy, 0); scale: var(--hs, 1);
+  transition: translate .55s var(--ease-out, ease), scale .9s var(--ease-out, ease); }
+.slide .h-photo:hover > img, .slide .h-bg:hover > img { --hs: 1.07; }
+
+/* ── R3 · Collage ───────────────────────────────────────────────────────────────────────── */
+.slide .h-r3 .h-block--tl { left: 112.11px; top: 93.94px; width: 612.88px; height: 230.11px; border-radius: 18.5px; z-index: 1; }
+.slide .h-r3 .h-block--br { left: 1529.19px; top: 720.2px; width: 305.94px; height: 230.11px; border-radius: 37.07px; z-index: 5; }
+.slide .h-r3 .h-photo--tl { left: 198.1px; top: 190.6px; width: 583.71px; height: 273.57px; --hv-r: 20px; }
+.slide .h-r3 .h-photo--bl { left: 194.49px; top: 487.97px; width: 587.32px; height: 374.68px; --hv-r: 20px; }
+.slide .h-r3 .h-photo--br { left: 817.29px; top: 487.97px; width: 895.01px; height: 374.68px; --hv-r: 20px; }
+.slide .h-r3 .h-title { left: 694.05px; top: 197.6px; width: 1018.26px; }
+.slide .h-r3:has(.h-photo:hover) .h-photo:not(:hover) { filter: saturate(.75) brightness(.93); }
+.slide .h-r3 .h-photo:hover { translate: 0 -6px; box-shadow: 0 20px 44px rgba(5, 40, 20, .22); }
+.slide .h-r3 .h-photo { transition: filter .4s ease, box-shadow .35s ease, translate .4s var(--ease-out, ease); }
+.slide .h-block-text { margin: 0; font: 500 26px/1.3 var(--font-text, 'Work Sans', sans-serif); color: #fff; }
+.slide .h-block:has(.h-block-text) { display: flex; align-items: center; justify-content: center; padding: 24px 32px; text-align: center; }
+.slide .h-r3 .h-block--tl:has(.h-block-text) { align-items: flex-start; justify-content: flex-start; text-align: left; padding: 22px 36px; }
+
+/* ── R4 · Photo plein cadre + voile + carte ─────────────────────────────────────────────── */
+.slide .h-r4 .h-bg { z-index: 0; }
+.slide .h-r4 .h-bg > img { object-position: var(--hv-pos, 50% 50%); }
+.slide .h-r4 .h-veil { left: 108px; top: 3.22px; width: 1812px; height: 1080px; z-index: 1; }
+.slide .h-r4 .h-card { left: 1055.66px; top: 160.07px; width: 680.42px; height: 759.87px; z-index: 4; display: flex; flex-direction: column; justify-content: center; gap: 34px; padding: 40px 64px;
+  box-shadow: 0 24px 60px rgba(3, 40, 20, .35); }
+.slide .h-r4 .h-card .h-title { position: static; --hv-title-size: 80px; }
+.slide .h-r4 .h-card .hv-text { font-size: var(--h-text, 26px); line-height: 1.4; }
+.slide .h-r4 .h-para { margin: 0; }
+
+/* ── R5 · Plein olive + cadre blanc + mot géant ─────────────────────────────────────────── */
+.slide .h-r5 { background: var(--olive, #648B33); }
+.slide .h-r5 .h-frame { position: absolute; left: 106px; top: 106px; width: 1708px; height: 868px; border: 0; }
+.slide .h-r5 .h-hero { position: absolute; left: 200.66px; top: 427.15px; width: 1518.68px; font-size: var(--h-hero-size, 208.73px); line-height: 1.12; white-space: nowrap; cursor: pointer; user-select: none; z-index: 6; }
+.slide .h-r5--sub .h-hero { top: 372px; }
+.slide .h-r5 .h-sub { position: absolute; left: 200.66px; top: 664px; width: 1518.68px; margin: 0; z-index: 6; text-align: center; font: 500 40px/1.35 var(--font-text, 'Work Sans', sans-serif); color: #fff; }
+.slide .h-hero .ia-word { white-space: pre; }
+.slide .h-hero .ia-ch { display: inline-block; white-space: pre; transition: translate .35s var(--ease-spring, cubic-bezier(.34, 1.56, .64, 1)); }
+.slide .h-hero .ia-ch:hover { translate: 0 -.07em; }
+.slide .h-hero .ia-ms { position: absolute; left: 0; top: 0; visibility: hidden; pointer-events: none; white-space: pre; }
+.slide .h-hero .ia-ms i { display: inline-block; font-style: normal; }
+
+@media (prefers-reduced-motion: reduce) {
+  .slide .h-scene *, .slide .h-scene *::before, .slide .h-scene *::after { transition: none !important; }
+}
+/* === FIN HARVEST KIT === */
+
+/* Correctif kit : la barre de navigation HARVEST (1920×130) ne doit pas capter la souris sur toute sa surface ;
+   seuls la marque et les liens restent cliquables. */
+.slide .h-scene > .h-nav { pointer-events: none; }
+.slide .h-nav a, .slide .h-nav button { pointer-events: auto; }

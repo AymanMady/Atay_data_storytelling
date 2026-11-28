@@ -1,0 +1,967 @@
+{
+ "title": [
+  {
+   "name": "title hero",
+   "cls": "ts-hero",
+   "text": "ATAY",
+   "box": {
+    "x": 1056.71875,
+    "y": 322.65625,
+    "w": 755.265625,
+    "h": 403.984375
+   },
+   "lines": [
+    {
+     "x": 1111.890625,
+     "y": 348.65625,
+     "w": 644.90625,
+     "h": 351,
+     "text": "ATAY"
+    }
+   ]
+  },
+  {
+   "name": "tag-text",
+   "cls": "ts-tag-text",
+   "text": "@Data storytelling",
+   "box": {
+    "x": 108,
+    "y": 125.359375,
+    "w": 401,
+    "h": 50.015625
+   },
+   "lines": [
+    {
+     "x": 108,
+     "y": 123.359375,
+     "w": 358.859375,
+     "h": 54,
+     "text": "@Data storytelling"
+    }
+   ]
+  },
+  {
+   "name": "by-label",
+   "cls": "ts-by-label",
+   "text": "PRESENT BY",
+   "box": {
+    "x": 1249.53125,
+    "y": 784.5,
+    "w": 462.484375,
+    "h": 59.03125
+   },
+   "lines": [
+    {
+     "x": 1249.53125,
+     "y": 789.5,
+     "w": 263.90625,
+     "h": 49,
+     "text": "PRESENT BY"
+    }
+   ]
+  },
+  {
+   "name": "by-name",
+   "cls": "ts-by-name",
+   "text": "BECHIR MADY",
+   "box": {
+    "x": 1275.71875,
+    "y": 858.3125,
+    "w": 305.75,
+    "h": 59.03125
+   },
+   "lines": [
+    {
+     "x": 1275.71875,
+     "y": 863.3125,
+     "w": 292.578125,
+     "h": 49,
+     "text": "BECHIR MADY"
+    }
+   ]
+  },
+  {
+   "name": "subtitle",
+   "cls": "ts-subtitle",
+   "text": "Un pays qui carbure au thé et au sucre",
+   "box": {
+    "x": 647.40625,
+    "y": 643.53125,
+    "w": 1573.90625,
+    "h": 76.484375
+   },
+   "lines": [
+    {
+     "x": 647.40625,
+     "y": 639.53125,
+     "w": 1123.484375,
+     "h": 83,
+     "text": "Un pays qui carbure au thé et au sucre"
+    }
+   ]
+  }
+ ],
+ "plan": [
+  {
+   "name": "title plan-title",
+   "cls": "ts-plan-title",
+   "text": "PLAN ",
+   "box": {
+    "x": 522.9375,
+    "y": 103.546875,
+    "w": 778.671875,
+    "h": 183.65625
+   },
+   "lines": [
+    {
+     "x": 721.171875,
+     "y": 96.546875,
+     "w": 382.203125,
+     "h": 197,
+     "text": "PLAN "
+    }
+   ]
+  },
+  {
+   "name": "body plan-item",
+   "cls": "ts-plan-item",
+   "text": "Combien consommons-nous ?",
+   "box": {
+    "x": 608.078125,
+    "y": 373.1875,
+    "w": 1510.859375,
+    "h": 75.625
+   },
+   "lines": [
+    {
+     "x": 608.078125,
+     "y": 369.1875,
+     "w": 868.25,
+     "h": 82,
+     "text": "Combien consommons-nous ?"
+    }
+   ]
+  },
+  {
+   "name": "body plan-item-2",
+   "cls": "ts-plan-item",
+   "text": "Qui nous fournit et combien cela coûte ?",
+   "box": {
+    "x": 616.96875,
+    "y": 605.265625,
+    "w": 1195.015625,
+    "h": 75.625
+   },
+   "lines": [
+    {
+     "x": 616.96875,
+     "y": 601.265625,
+     "w": 1167.9375,
+     "h": 82,
+     "text": "Qui nous fournit et combien cela coûte ?"
+    }
+   ]
+  },
+  {
+   "name": "body plan-item-3",
+   "cls": "ts-plan-item",
+   "text": "Quel est le véritable impact ?",
+   "box": {
+    "x": 608.078125,
+    "y": 824.4375,
+    "w": 965.328125,
+    "h": 75.625
+   },
+   "lines": [
+    {
+     "x": 608.078125,
+     "y": 820.4375,
+     "w": 836.40625,
+     "h": 82,
+     "text": "Quel est le véritable impact ?"
+    }
+   ]
+  }
+ ],
+ "verre-1": [
+  {
+   "name": "title verre-label",
+   "cls": "ts-verre-label",
+   "text": "Le premier verre ",
+   "box": {
+    "x": 196.40625,
+    "y": 644.1875,
+    "w": 920.75,
+    "h": 130.25
+   },
+   "lines": [
+    {
+     "x": 196.40625,
+     "y": 638.1875,
+     "w": 839.859375,
+     "h": 141,
+     "text": "Le premier verre"
+    }
+   ]
+  },
+  {
+   "name": "subtitle verre-question",
+   "cls": "ts-verre-question",
+   "text": "Combien consommons-nous ?",
+   "box": {
+    "x": 214.9375,
+    "y": 247.5,
+    "w": 965.328125,
+    "h": 222.9375
+   },
+   "lines": [
+    {
+     "x": 214.9375,
+     "y": 242.5,
+     "w": 380.625,
+     "h": 121,
+     "text": "Combien"
+    },
+    {
+     "x": 214.9375,
+     "y": 353.96875,
+     "w": 876.9375,
+     "h": 121,
+     "text": "consommons-nous ?"
+    }
+   ]
+  }
+ ],
+ "histoire-intro": [
+  {
+   "name": "title hist-title",
+   "cls": "ts-hist-title",
+   "text": "L'histoire du thé mauritanien",
+   "box": {
+    "x": 247.546875,
+    "y": 246.96875,
+    "w": 841.296875,
+    "h": 260.5
+   },
+   "lines": [
+    {
+     "x": 247.546875,
+     "y": 240.96875,
+     "w": 814.3125,
+     "h": 141,
+     "text": "L'histoire du thé"
+    },
+    {
+     "x": 247.546875,
+     "y": 371.21875,
+     "w": 622.015625,
+     "h": 141,
+     "text": "mauritanien"
+    }
+   ]
+  }
+ ],
+ "histoire-1": [
+  {
+   "name": "title hist-title",
+   "cls": "ts-hist-title",
+   "text": "1. Les origines — La Chine",
+   "box": {
+    "x": 247.546875,
+    "y": 246.96875,
+    "w": 841.296875,
+    "h": 260.5
+   },
+   "lines": [
+    {
+     "x": 247.546875,
+     "y": 240.96875,
+     "w": 816.703125,
+     "h": 141,
+     "text": "1. Les origines —"
+    },
+    {
+     "x": 247.546875,
+     "y": 371.21875,
+     "w": 441.0625,
+     "h": 141,
+     "text": "La Chine"
+    }
+   ]
+  },
+  {
+   "name": "body hist-body",
+   "cls": "ts-hist-body",
+   "text": "Le thé est originaire d'Asie, notamment de Chine, où il était consommé bien avant son arrivée en Afrique.",
+   "box": {
+    "x": 247.546875,
+    "y": 560.046875,
+    "w": 795.265625,
+    "h": 162.375
+   },
+   "lines": [
+    {
+     "x": 247.546875,
+     "y": 564.046875,
+     "w": 743.21875,
+     "h": 45,
+     "text": "Le thé est originaire d'Asie, notamment"
+    },
+    {
+     "x": 247.546875,
+     "y": 618.171875,
+     "w": 685.765625,
+     "h": 45,
+     "text": "de Chine, où il était consommé bien"
+    },
+    {
+     "x": 247.546875,
+     "y": 672.296875,
+     "w": 542.21875,
+     "h": 45,
+     "text": "avant son arrivée en Afrique."
+    }
+   ]
+  }
+ ],
+ "histoire-2": [
+  {
+   "name": "title hist-title",
+   "cls": "ts-hist-title-2",
+   "text": "2. L'arrivée en Mauritanie — XIXe siècle",
+   "box": {
+    "x": 247.546875,
+    "y": 247.109375,
+    "w": 1011.59375,
+    "h": 188.8125
+   },
+   "lines": [
+    {
+     "x": 247.546875,
+     "y": 243.109375,
+     "w": 1006.890625,
+     "h": 102,
+     "text": "2. L'arrivée en Mauritanie —"
+    },
+    {
+     "x": 247.546875,
+     "y": 337.515625,
+     "w": 401.40625,
+     "h": 102,
+     "text": "XIXe siècle"
+    }
+   ]
+  },
+  {
+   "name": "body hist-body",
+   "cls": "ts-hist-body",
+   "text": "Au XIXe siècle, le thé arrive en Mauritanie depuis le Maroc grâce aux caravanes commerciales du Sahara.",
+   "box": {
+    "x": 247.546875,
+    "y": 560.046875,
+    "w": 795.265625,
+    "h": 162.375
+   },
+   "lines": [
+    {
+     "x": 247.546875,
+     "y": 564.046875,
+     "w": 785.65625,
+     "h": 45,
+     "text": "Au XIXe siècle, le thé arrive en Mauritanie"
+    },
+    {
+     "x": 247.546875,
+     "y": 618.171875,
+     "w": 694.953125,
+     "h": 45,
+     "text": "depuis le Maroc grâce aux caravanes"
+    },
+    {
+     "x": 247.546875,
+     "y": 672.296875,
+     "w": 478.03125,
+     "h": 45,
+     "text": "commerciales du Sahara."
+    }
+   ]
+  }
+ ],
+ "histoire-3": [
+  {
+   "name": "title hist-title",
+   "cls": "ts-hist-title",
+   "text": "3. Un produit de luxe",
+   "box": {
+    "x": 247.546875,
+    "y": 246.96875,
+    "w": 841.296875,
+    "h": 260.5
+   },
+   "lines": [
+    {
+     "x": 247.546875,
+     "y": 240.96875,
+     "w": 808.46875,
+     "h": 141,
+     "text": "3. Un produit de"
+    },
+    {
+     "x": 247.546875,
+     "y": 371.21875,
+     "w": 208.546875,
+     "h": 141,
+     "text": "luxe"
+    }
+   ]
+  },
+  {
+   "name": "body hist-body",
+   "cls": "ts-hist-body",
+   "text": "Au début, le thé est rare et coûteux : seules les familles riches et les grandes personnalités peuvent se le permettre.",
+   "box": {
+    "x": 247.546875,
+    "y": 560.046875,
+    "w": 795.265625,
+    "h": 162.375
+   },
+   "lines": [
+    {
+     "x": 247.546875,
+     "y": 564.046875,
+     "w": 704.78125,
+     "h": 45,
+     "text": "Au début, le thé est rare et coûteux :"
+    },
+    {
+     "x": 247.546875,
+     "y": 618.171875,
+     "w": 758.21875,
+     "h": 45,
+     "text": "seules les familles riches et les grandes"
+    },
+    {
+     "x": 247.546875,
+     "y": 672.296875,
+     "w": 736.234375,
+     "h": 45,
+     "text": "personnalités peuvent se le permettre."
+    }
+   ]
+  }
+ ],
+ "histoire-4": [
+  {
+   "name": "title hist-title",
+   "cls": "ts-hist-title",
+   "text": "4. La diffusion — Début du XXe siècle",
+   "box": {
+    "x": 247.546875,
+    "y": 246.96875,
+    "w": 1046.875,
+    "h": 260.5
+   },
+   "lines": [
+    {
+     "x": 247.546875,
+     "y": 240.96875,
+     "w": 823.75,
+     "h": 141,
+     "text": "4. La diffusion —"
+    },
+    {
+     "x": 247.546875,
+     "y": 371.21875,
+     "w": 999.40625,
+     "h": 141,
+     "text": "Début du XXe siècle"
+    }
+   ]
+  },
+  {
+   "name": "body hist-body",
+   "cls": "ts-hist-body",
+   "text": "Le thé se répand progressivement dans les différentes régions et commence à entrer dans le quotidien des Mauritaniens.",
+   "box": {
+    "x": 247.546875,
+    "y": 560.046875,
+    "w": 839.765625,
+    "h": 162.375
+   },
+   "lines": [
+    {
+     "x": 247.546875,
+     "y": 564.046875,
+     "w": 817.640625,
+     "h": 45,
+     "text": "Le thé se répand progressivement dans les"
+    },
+    {
+     "x": 247.546875,
+     "y": 618.171875,
+     "w": 790.171875,
+     "h": 45,
+     "text": "différentes régions et commence à entrer"
+    },
+    {
+     "x": 247.546875,
+     "y": 672.296875,
+     "w": 675.828125,
+     "h": 45,
+     "text": "dans le quotidien des Mauritaniens."
+    }
+   ]
+  }
+ ],
+ "histoire-5": [
+  {
+   "name": "title hist-title",
+   "cls": "ts-hist-title",
+   "text": "5. La naissance d'une tradition",
+   "box": {
+    "x": 247.546875,
+    "y": 246.96875,
+    "w": 1046.875,
+    "h": 260.5
+   },
+   "lines": [
+    {
+     "x": 247.546875,
+     "y": 240.96875,
+     "w": 752.71875,
+     "h": 141,
+     "text": "5. La naissance"
+    },
+    {
+     "x": 247.546875,
+     "y": 371.21875,
+     "w": 744.3125,
+     "h": 141,
+     "text": "d'une tradition"
+    }
+   ]
+  },
+  {
+   "name": "body hist-body",
+   "cls": "ts-hist-body",
+   "text": "Le thé devient un symbole d'hospitalité, de respect et de partage entre les familles, les amis et les visiteurs.",
+   "box": {
+    "x": 247.546875,
+    "y": 560.046875,
+    "w": 839.765625,
+    "h": 162.375
+   },
+   "lines": [
+    {
+     "x": 247.546875,
+     "y": 564.046875,
+     "w": 819.96875,
+     "h": 45,
+     "text": "Le thé devient un symbole d'hospitalité, de"
+    },
+    {
+     "x": 247.546875,
+     "y": 618.171875,
+     "w": 827.84375,
+     "h": 45,
+     "text": "respect et de partage entre les familles, les"
+    },
+    {
+     "x": 247.546875,
+     "y": 672.296875,
+     "w": 389.234375,
+     "h": 45,
+     "text": "amis et les visiteurs."
+    }
+   ]
+  }
+ ],
+ "the-importations": [
+  {
+   "name": "title courbe-title",
+   "cls": "ts-slide-title",
+   "text": "Thé : un bond en 2016, puis une hausse lente jusqu'au record provisoire de 2025",
+   "box": {
+    "x": 253.234375,
+    "y": 110.453125,
+    "w": 1517.140625,
+    "h": 158.96875
+   },
+   "lines": [
+    {
+     "x": 253.234375,
+     "y": 106.453125,
+     "w": 1357.640625,
+     "h": 86,
+     "text": "Thé : un bond en 2016, puis une hausse lente"
+    },
+    {
+     "x": 253.234375,
+     "y": 185.9375,
+     "w": 1058.171875,
+     "h": 86,
+     "text": "jusqu'au record provisoire de 2025"
+    }
+   ]
+  }
+ ],
+ "the-cafe": [
+  {
+   "name": "title courbe-title",
+   "cls": "ts-slide-title",
+   "text": "Le monde boit du café, la Mauritanie du thé : 13 t de thé importées pour 1 t de café",
+   "box": {
+    "x": 253.234375,
+    "y": 79.765625,
+    "w": 1517.140625,
+    "h": 158.96875
+   },
+   "lines": [
+    {
+     "x": 253.234375,
+     "y": 75.765625,
+     "w": 1480.984375,
+     "h": 86,
+     "text": "Le monde boit du café, la Mauritanie du thé : 13 t"
+    },
+    {
+     "x": 253.234375,
+     "y": 155.25,
+     "w": 989.015625,
+     "h": 86,
+     "text": "de thé importées pour 1 t de café"
+    }
+   ]
+  }
+ ],
+ "the-kg-hab": [
+  {
+   "name": "title haut-title",
+   "cls": "ts-slide-title",
+   "text": "Le Mauritanien dispose de 3,3 kg de thé par an : 8 fois la médiane mondiale",
+   "box": {
+    "x": 272.796875,
+    "y": 110.453125,
+    "w": 1336.03125,
+    "h": 158.96875
+   },
+   "lines": [
+    {
+     "x": 272.796875,
+     "y": 106.453125,
+     "w": 1333.15625,
+     "h": 86,
+     "text": "Le Mauritanien dispose de 3,3 kg de thé par"
+    },
+    {
+     "x": 272.796875,
+     "y": 185.9375,
+     "w": 939.234375,
+     "h": 86,
+     "text": "an : 8 fois la médiane mondiale"
+    }
+   ]
+  }
+ ],
+ "sucre-importations": [
+  {
+   "name": "title haut-title",
+   "cls": "ts-slide-title",
+   "text": "Sucre : des importations en dents de scie, record de 509 000 tonnes en 2024",
+   "box": {
+    "x": 272.796875,
+    "y": 110.453125,
+    "w": 1336.03125,
+    "h": 158.96875
+   },
+   "lines": [
+    {
+     "x": 272.796875,
+     "y": 106.453125,
+     "w": 1261.46875,
+     "h": 86,
+     "text": "Sucre : des importations en dents de scie,"
+    },
+    {
+     "x": 272.796875,
+     "y": 185.9375,
+     "w": 1062.640625,
+     "h": 86,
+     "text": "record de 509 000 tonnes en 2024"
+    }
+   ]
+  }
+ ],
+ "verre-2": [
+  {
+   "name": "title verre-label",
+   "cls": "ts-verre-label",
+   "text": "Le deuxième verre",
+   "box": {
+    "x": 196.40625,
+    "y": 644.1875,
+    "w": 920.75,
+    "h": 130.25
+   },
+   "lines": [
+    {
+     "x": 196.40625,
+     "y": 638.1875,
+     "w": 920.65625,
+     "h": 141,
+     "text": "Le deuxième verre"
+    }
+   ]
+  },
+  {
+   "name": "subtitle verre-question",
+   "cls": "ts-verre-question",
+   "text": "Qui nous fournit et combien cela coûte ?",
+   "box": {
+    "x": 214.9375,
+    "y": 247.5,
+    "w": 965.328125,
+    "h": 222.9375
+   },
+   "lines": [
+    {
+     "x": 214.9375,
+     "y": 242.5,
+     "w": 817.65625,
+     "h": 121,
+     "text": "Qui nous fournit et"
+    },
+    {
+     "x": 214.9375,
+     "y": 353.96875,
+     "w": 881.75,
+     "h": 121,
+     "text": "combien cela coûte ?"
+    }
+   ]
+  }
+ ],
+ "fournisseurs": [
+  {
+   "name": "title duo-title",
+   "cls": "ts-slide-title-2",
+   "text": "Deux fournisseurs dominent : la Chine pour le thé, le Brésil pour le sucre",
+   "box": {
+    "x": 198.09375,
+    "y": 40.796875,
+    "w": 1523.796875,
+    "h": 158.96875
+   },
+   "lines": [
+    {
+     "x": 257.84375,
+     "y": 36.796875,
+     "w": 1404.28125,
+     "h": 86,
+     "text": "Deux fournisseurs dominent : la Chine pour le"
+    },
+    {
+     "x": 561.8125,
+     "y": 116.28125,
+     "w": 796.359375,
+     "h": 86,
+     "text": "thé, le Brésil pour le sucre"
+    }
+   ]
+  }
+ ],
+ "prix-2020": [
+  {
+   "name": "title duo-title",
+   "cls": "ts-slide-title-2",
+   "text": "Avant 2020, le sucre était déclaré 2,6 fois moins cher que le cours mondial",
+   "box": {
+    "x": 198.09375,
+    "y": 40.796875,
+    "w": 1523.796875,
+    "h": 158.96875
+   },
+   "lines": [
+    {
+     "x": 231.203125,
+     "y": 36.796875,
+     "w": 1457.5625,
+     "h": 86,
+     "text": "Avant 2020, le sucre était déclaré 2,6 fois moins"
+    },
+    {
+     "x": 566.609375,
+     "y": 116.28125,
+     "w": 786.765625,
+     "h": 86,
+     "text": "cher que le cours mondial"
+    }
+   ]
+  }
+ ],
+ "facture": [
+  {
+   "name": "title duo-title",
+   "cls": "ts-slide-title-2",
+   "text": "La facture thé + sucre a presque doublé entre 2020 et 2024 : 352 M USD",
+   "box": {
+    "x": 198.09375,
+    "y": 40.796875,
+    "w": 1523.796875,
+    "h": 158.96875
+   },
+   "lines": [
+    {
+     "x": 268.625,
+     "y": 36.796875,
+     "w": 1382.734375,
+     "h": 86,
+     "text": "La facture thé + sucre a presque doublé entre"
+    },
+    {
+     "x": 557.765625,
+     "y": 116.28125,
+     "w": 804.4375,
+     "h": 86,
+     "text": "2020 et 2024 : 352 M USD"
+    }
+   ]
+  }
+ ],
+ "miroir": [
+  {
+   "name": "title duo-title",
+   "cls": "ts-slide-title-2",
+   "text": "La Chine déclare 3 fois plus de thé vendu que la Mauritanie n'en déclare acheté",
+   "box": {
+    "x": 224.59375,
+    "y": 28.609375,
+    "w": 1523.796875,
+    "h": 158.96875
+   },
+   "lines": [
+    {
+     "x": 266.578125,
+     "y": 24.609375,
+     "w": 1439.828125,
+     "h": 86,
+     "text": "La Chine déclare 3 fois plus de thé vendu que la"
+    },
+    {
+     "x": 516.125,
+     "y": 104.09375,
+     "w": 940.71875,
+     "h": 86,
+     "text": "Mauritanie n'en déclare acheté"
+    }
+   ]
+  }
+ ],
+ "budgets": [
+  {
+   "name": "title duo-title",
+   "cls": "ts-slide-title-2",
+   "text": "En 2024, la facture thé + sucre (13,9 milliards MRU) vaut 2,5 fois le budget de la Santé",
+   "box": {
+    "x": 77.359375,
+    "y": 28.609375,
+    "w": 1785.875,
+    "h": 158.96875
+   },
+   "lines": [
+    {
+     "x": 111.640625,
+     "y": 24.609375,
+     "w": 1717.296875,
+     "h": 86,
+     "text": "En 2024, la facture thé + sucre (13,9 milliards MRU) vaut"
+    },
+    {
+     "x": 537.34375,
+     "y": 104.09375,
+     "w": 865.890625,
+     "h": 86,
+     "text": "2,5 fois le budget de la Santé"
+    }
+   ]
+  }
+ ],
+ "verre-3": [
+  {
+   "name": "title verre-label",
+   "cls": "ts-verre-label",
+   "text": "Le troisième verre",
+   "box": {
+    "x": 196.40625,
+    "y": 644.1875,
+    "w": 920.75,
+    "h": 130.25
+   },
+   "lines": [
+    {
+     "x": 196.40625,
+     "y": 638.1875,
+     "w": 915.953125,
+     "h": 141,
+     "text": "Le troisième verre"
+    }
+   ]
+  },
+  {
+   "name": "subtitle verre-question",
+   "cls": "ts-verre-question",
+   "text": "Quel est le véritable impact ?",
+   "box": {
+    "x": 214.9375,
+    "y": 247.5,
+    "w": 965.328125,
+    "h": 222.9375
+   },
+   "lines": [
+    {
+     "x": 214.9375,
+     "y": 242.5,
+     "w": 850.359375,
+     "h": 121,
+     "text": "Quel est le véritable"
+    },
+    {
+     "x": 214.9375,
+     "y": 353.96875,
+     "w": 360.265625,
+     "h": 121,
+     "text": "impact ?"
+    }
+   ]
+  }
+ ],
+ "diabete": [
+  {
+   "name": "title duo-title",
+   "cls": "ts-slide-title-2",
+   "text": "Environ 248 000 adultes vivent avec le diabète, 6 fois plus qu'en 1990",
+   "box": {
+    "x": 77.359375,
+    "y": 28.609375,
+    "w": 1785.875,
+    "h": 158.96875
+   },
+   "lines": [
+    {
+     "x": 85.515625,
+     "y": 24.609375,
+     "w": 1769.546875,
+     "h": 86,
+     "text": "Environ 248 000 adultes vivent avec le diabète, 6 fois plus"
+    },
+    {
+     "x": 806.796875,
+     "y": 104.09375,
+     "w": 326.984375,
+     "h": 86,
+     "text": "qu'en 1990"
+    }
+   ]
+  }
+ ]
+}

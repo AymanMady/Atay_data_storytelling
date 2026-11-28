@@ -1,0 +1,165 @@
+<!doctype html>
+<!--
+  Catalogue des composants HARVEST génériques (css/components.css, partie 4) : les cinq recettes R1-R5 REconstruites avec les
+  classes .hv-* au lieu des règles propres à chaque page hNN.html. Sert de modèle de départ pour les slides nouvelles ET de
+  test visuel des composants.   ?scene=R1 | R2 | R3 | R4 | R5   (défaut : R1)   ?raw=1 : sans mise à l'échelle
+  Les textes sont des libellés de rôle (aucune donnée inventée). Ouvrir par double-clic (file://).
+-->
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Catalogue des composants HARVEST (ATAY)</title>
+<link rel="stylesheet" href="../../../css/tokens.css">
+<link rel="stylesheet" href="../../../css/components.css">
+<style>
+  html, body { margin: 0; padding: 0; background: #0E1A12; overflow: hidden; height: 100%; }
+  #scene { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; transform-origin: 0 0; }
+  .slide { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; overflow: hidden; background: #fff; color: #000;
+           font-family: var(--font-text); -webkit-font-smoothing: antialiased; }
+  .slide[hidden] { display: none; }
+
+  /* ── R1 · Graphique + panneau (modèle « Brewing the Perfect Cup ») ── */
+  #r1 .leaf        { left: -100.46px; top: -1.89px; width: 341.23px; height: 447.52px; rotate: 23.65deg; scale: -1 1; }
+  #r1 .title       { left: 193.3px; top: 201.21px; width: 760px; }
+  #r1 .block-chart { left: 1416.34px; top: 108px; width: 324px; height: 324px; border-radius: 35px; }
+  #r1 .card-chart  { left: 1011.99px; top: 165.32px; width: 663.15px; height: 374.68px; }
+  #r1 .card-chart .chart-zone { inset: 24px; }
+  #r1 .panel       { left: 165.44px; top: 567px; width: 1065.12px; height: 405px; padding: 36px 56px; }
+  #r1 .card-side   { left: 1267.28px; top: 567px; width: 517.61px; height: 374.68px; }
+  #r1 .ph          { position: absolute; inset: 24px; display: grid; place-items: center; text-align: center; border: 3px dashed #AFC49A; border-radius: 14px;
+                     font: 500 26px/1.3 var(--font-text); color: #5E5B52; }
+  #r1 .panel .hv-kpi { margin-bottom: 4px; }
+  #r1 .panel .hv-points { margin-top: 30px; row-gap: 22px; }
+
+  /* ── R2 · Grille encadrée (modèle « A Journey in Aroma ») ── */
+  #r2 .title       { left: 194.49px; top: 196.11px; width: 760px; }
+  #r2 .block-corner { left: -54px; top: 675.31px; width: 432.33px; height: 493.72px; border-radius: 26.23px; }
+  #r2 .photo       { left: 194.49px; top: 487.97px; width: 511.49px; height: 374.68px; --hv-r: 24.77px; }
+  #r2 .grid        { left: 928.15px; top: 256.05px; width: 830.13px; height: 600.6px; }
+  #r2 .hv-item-title { margin-top: 12px; }
+  #r2 .hv-cell .hv-text { margin-top: 14px; font-size: 22px; }
+
+  /* ── R3 · Collage photos (modèle « Moments Shared Over Tea ») ── */
+  #r3 .block-tl    { left: 112.11px; top: 93.94px; width: 612.88px; height: 230.11px; border-radius: 18.5px; }
+  #r3 .block-br    { left: 1529.19px; top: 720.2px; width: 305.94px; height: 230.11px; border-radius: 37.07px; }
+  #r3 .photo-tl    { left: 198.1px; top: 190.6px; width: 583.71px; height: 273.57px; --hv-r: 21.7px; }
+  #r3 .photo-bl    { left: 194.49px; top: 487.97px; width: 587.32px; height: 374.68px; --hv-r: 21.57px; --hv-pos: 50% 88%; }
+  #r3 .photo-br    { left: 817.29px; top: 487.97px; width: 895.01px; height: 374.68px; --hv-r: 14.15px; }
+  #r3 .title       { left: 694.05px; top: 197.6px; width: 1018.26px; text-align: right; }
+
+  /* ── R4 · Plein cadre photo + carte (modèle « Benefits of Tea ») ── */
+  #r4 .veil        { left: 108px; top: 3.22px; width: 1812px; height: 1080px; }
+  #r4 .card        { left: 1055.66px; top: 160.07px; width: 680.42px; height: 759.87px; display: flex; flex-direction: column; justify-content: center; gap: 44px; padding: 40px 70px; }
+  #r4 .card .hv-title { font-size: 80px; }
+  #r4 .card .hv-text  { font-size: 26px; }
+
+  /* ── R5 · Plein olive + cadre blanc (modèle « THANK YOU ») ── */
+  #r5 .frame       { left: 106px; top: 106px; width: 1708px; height: 868px; border-radius: 9.99px; }
+  #r5 .hero        { left: 200.66px; top: 427.15px; width: 1518.68px; }
+</style>
+</head>
+<body>
+<div id="scene">
+
+<!-- R1 -->
+<section class="slide" id="r1" data-scene="R1" aria-label="R1 : graphique et panneau olive">
+  <img class="leaf" src="../../../assets/img/leaf.webp" alt="" aria-hidden="true">
+  <nav class="hv-nav" aria-label="Navigation">
+    <span class="hv-nav-brand">ATAY</span>
+    <span class="hv-nav-links"><a class="hv-nav-link" data-go="verre-1">1er verre</a><a class="hv-nav-link is-current" data-go="verre-2">2e verre</a><a class="hv-nav-link" data-go="verre-3">3e verre</a></span>
+  </nav>
+  <div class="block block-olive block-chart"></div>
+  <div class="hv-chart-card card-chart"><div class="chart-zone"><div class="ph">Zone du graphique (SVG D3)</div></div></div>
+  <h1 class="tx hv-title title">Titre de la slide : le message, pas le thème</h1>
+  <div class="hv-panel panel">
+    <p class="hv-kpi">KPI</p>
+    <p class="hv-kpi-label">Libellé du chiffre à retenir</p>
+    <div class="hv-points">
+      <div class="hv-point"><span class="hv-point-num">01</span><p class="hv-point-text">Premier point : une phrase courte qui commente le graphique.</p></div>
+      <div class="hv-point"><span class="hv-point-num">02</span><p class="hv-point-text">Second point : une phrase courte qui commente le graphique.</p></div>
+    </div>
+  </div>
+  <div class="hv-chart-card card-side"><div class="chart-zone" style="position:absolute;inset:24px"><div class="ph">Second graphique ou KPI</div></div></div>
+</section>
+
+<!-- R2 -->
+<section class="slide" id="r2" data-scene="R2" hidden aria-label="R2 : grille encadrée">
+  <nav class="hv-nav" aria-label="Navigation">
+    <span class="hv-nav-brand">ATAY</span>
+    <span class="hv-nav-links"><a class="hv-nav-link" data-go="verre-1">1er verre</a><a class="hv-nav-link" data-go="verre-2">2e verre</a><a class="hv-nav-link" data-go="verre-3">3e verre</a></span>
+  </nav>
+  <h1 class="tx hv-title hv-title--xl title">Titre de la slide</h1>
+  <div class="block block-olive block-corner"></div>
+  <div class="hv-photo photo"><img src="../../../assets/img/harvest-cookies-cup.jpg" alt="Tasse en porcelaine et assiette de biscuits"></div>
+  <div class="hv-grid grid">
+    <div class="hv-grid-cells">
+      <div class="hv-cell"><h2 class="hv-item-title">Titre 1</h2><p class="hv-text">Texte neutre à remplacer : une idée, un chiffre, une phrase courte.</p></div>
+      <div class="hv-cell"><h2 class="hv-item-title">Titre 2</h2><p class="hv-text">Texte neutre à remplacer : une idée, un chiffre, une phrase courte.</p></div>
+      <div class="hv-cell"><h2 class="hv-item-title">Titre 3</h2><p class="hv-text">Texte neutre à remplacer : une idée, un chiffre, une phrase courte.</p></div>
+      <div class="hv-cell"><h2 class="hv-item-title">Titre 4</h2><p class="hv-text">Texte neutre à remplacer : une idée, un chiffre, une phrase courte.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- R3 -->
+<section class="slide" id="r3" data-scene="R3" hidden aria-label="R3 : collage de photos">
+  <nav class="hv-nav" aria-label="Navigation">
+    <span class="hv-nav-brand">ATAY</span>
+    <span class="hv-nav-links"><a class="hv-nav-link" data-go="verre-1">1er verre</a><a class="hv-nav-link" data-go="verre-2">2e verre</a><a class="hv-nav-link" data-go="verre-3">3e verre</a></span>
+  </nav>
+  <div class="block block-olive block-tl"></div>
+  <div class="hv-photo photo-tl"><img src="../../../assets/img/harvest-saucer-light.jpg" alt="Tasse de thé sur une soucoupe dans la lumière du matin"></div>
+  <div class="hv-photo photo-bl"><img src="../../../assets/img/harvest-glass-tray.jpg" alt="Verre de thé avec sachet sur un plateau en bois"></div>
+  <div class="hv-photo photo-br"><img src="../../../assets/img/harvest-tea-tray.jpg" alt="Service à thé vu du dessus : tasses et feuilles de thé"></div>
+  <div class="block block-olive block-br"></div>
+  <h1 class="tx hv-title hv-title--xl title">Titre de la slide</h1>
+</section>
+
+<!-- R4 -->
+<section class="slide" id="r4" data-scene="R4" hidden aria-label="R4 : photo plein cadre et carte">
+  <div class="hv-bg-photo"><img src="../../../assets/img/harvest-camomile-cup.jpg" alt="Deux mains tiennent une tasse de thé ornée avec une fleur de camomille"></div>
+  <div class="hv-veil veil"></div>
+  <nav class="hv-nav hv-nav--light" aria-label="Navigation">
+    <span class="hv-nav-brand">ATAY</span>
+    <span class="hv-nav-links"><a class="hv-nav-link" data-go="verre-1">1er verre</a><a class="hv-nav-link" data-go="verre-2">2e verre</a><a class="hv-nav-link" data-go="verre-3">3e verre</a></span>
+  </nav>
+  <div class="hv-card card">
+    <h1 class="hv-title">Titre de la slide</h1>
+    <p class="hv-text">Texte neutre à remplacer par le message de la slide : une idée, un chiffre, une phrase courte.</p>
+  </div>
+</section>
+
+<!-- R5 -->
+<section class="slide hv-olive-bg" id="r5" data-scene="R5" hidden aria-label="R5 : plein olive et cadre blanc">
+  <nav class="hv-nav hv-nav--light" aria-label="Navigation">
+    <span class="hv-nav-brand">ATAY</span>
+    <span class="hv-nav-links"><a class="hv-nav-link" data-go="verre-1">1er verre</a><a class="hv-nav-link" data-go="verre-2">2e verre</a><a class="hv-nav-link" data-go="verre-3">3e verre</a></span>
+  </nav>
+  <div class="frame hv-frame--white"></div>
+  <h1 class="tx hv-hero hero">MOT-CLÉ</h1>
+</section>
+
+</div>
+<script>
+(function () {
+  'use strict';
+  var q = new URLSearchParams(location.search);
+  var want = (q.get('scene') || 'R1').toUpperCase();
+  document.querySelectorAll('section.slide').forEach(function (s) { s.hidden = s.getAttribute('data-scene') !== want; });
+  var scene = document.getElementById('scene');
+  function fit() {
+    if (q.get('raw') === '1') return;
+    var w = window.innerWidth, h = window.innerHeight, s = Math.min(w / 1920, h / 1080);
+    scene.style.transform = s === 1 ? '' : 'translate(' + ((w - 1920 * s) / 2) + 'px,' + ((h - 1080 * s) / 2) + 'px) scale(' + s + ')';
+  }
+  fit();
+  window.addEventListener('resize', fit);
+  var f = ['400 20px Vidaloka', '400 20px "Work Sans"', '500 20px "Work Sans"', '700 20px "Work Sans"'].map(function (x) { return document.fonts.load(x); });
+  Promise.all(f).then(function () { return document.fonts.ready; })
+    .then(function () { return Promise.all(Array.prototype.map.call(document.images, function (im) { return im.decode ? im.decode().catch(function () {}) : 0; })); })
+    .then(function () { requestAnimationFrame(function () { requestAnimationFrame(function () { document.body.dataset.ready = '1'; }); }); });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,82 @@
+/* ---- 4. Composants HARVEST génériques (écrits à la main : tools/convert/components_harvest.css) ----------
+   Pour les slides NOUVELLES (canva: null) dessinées dans le style des modèles HARVEST (recettes R1-R5 :
+   tools/reference/harvest_recipes/README.md). Ils portent l'APPARENCE (couleurs, rayons, typographie, filets) ;
+   la POSITION et la taille de chaque bloc sont posées par le CSS de la slide (#slide-<id> .xxx { left; top; width; height }).
+   Variables : celles de tokens.css, avec une valeur de repli (le harnais tools/convert/preview.html ne charge pas tokens.css).
+   Réglages par variable CSS, posée sur l'élément ou sur la slide : --hv-title-size, --hv-kpi-size, --hv-num-col, --hv-r (rayon d'une photo),
+   --hv-pos (cadrage d'une photo : object-position, ex. « 50% 85% »). */
+
+/* Typographie */
+.slide .hv-title      { margin: 0; font: 400 var(--hv-title-size, 80px)/1.12 var(--font-title, 'Vidaloka', serif); color: #000; }
+.slide .hv-title--xl  { --hv-title-size: 116.29px; line-height: 1.12; }          /* titre de recette HARVEST (116 / 130 px) */
+.slide .hv-hero       { margin: 0; font: 400 208.73px/233.79px var(--font-title, 'Vidaloka', serif); color: #fff; text-align: center; }
+.slide .hv-text       { margin: 0; font: 400 22px/1.4 var(--font-text, 'Work Sans', sans-serif); color: inherit; }
+.slide .hv-item-title { margin: 0; font: 500 29.57px/1.4 var(--font-text, 'Work Sans', sans-serif); color: #000; text-align: center; }
+.slide .hv-num        { margin: 0; font: 700 64px/1 var(--font-text, 'Work Sans', sans-serif); color: #fff; }
+
+/* Navigation HARVEST adaptée (barre de 130 px ; ligne de base y = 66) : marque au centre (comme le modèle), liens à droite.
+   <nav class="hv-nav"><span class="hv-nav-brand">ATAY</span>
+     <span class="hv-nav-links"><a class="hv-nav-link is-current" data-go="verre-1">1er verre</a>…</span></nav>
+   .is-current = verre de la section courante (vert profond + soulignement olive qui se dessine) ; .hv-nav--light = fond olive / photo ;
+   .hv-nav--brand-left = marque à gauche (x = 108). */
+.slide .hv-nav { position: absolute; left: 0; top: 0; width: 1920px; height: 130px; z-index: 20; pointer-events: none; }
+.slide .hv-nav > * { pointer-events: auto; }
+.slide .hv-nav-brand { position: absolute; left: 865.55px; top: 46.05px; width: 188.89px; text-align: center; white-space: nowrap;
+  font: 700 28px/39.2px var(--font-text, 'Work Sans', sans-serif); color: var(--deep, #05602D); }
+.slide .hv-nav--brand-left .hv-nav-brand { left: 108px; text-align: left; }
+.slide .hv-nav-links { position: absolute; right: 108px; top: 46.06px; display: flex; gap: 72px; }
+.slide .hv-nav-link { position: relative; margin: 0; padding: 0; border: 0; background: none; text-decoration: none; cursor: pointer; white-space: nowrap;
+  font: 700 28px/39.2px var(--font-text, 'Work Sans', sans-serif); color: #000; }
+.slide .hv-nav-link::after { content: ""; position: absolute; left: 0; right: 0; bottom: -8px; height: 4px; border-radius: 2px;
+  background: var(--olive, #648B33); transform: scaleX(0); transform-origin: 0 50%; transition: transform .6s cubic-bezier(.22, .8, .2, 1); }
+.slide .hv-nav-link.is-current { color: var(--deep, #05602D); }
+.slide .hv-nav-link.is-current::after, .slide .hv-nav-link:hover::after, .slide .hv-nav-link:focus-visible::after { transform: scaleX(1); }
+.slide .hv-nav--light .hv-nav-brand, .slide .hv-nav--light .hv-nav-link { color: #fff; }
+.slide .hv-nav--light .hv-nav-link::after { background: #fff; }
+
+/* Panneau olive (R1) : rayon 12 (modèle : 10,65), texte blanc. Contenu : KPI puis points numérotés 01 / 02 / 03. */
+.slide .hv-panel { position: absolute; box-sizing: border-box; background: var(--olive, #648B33); color: #fff; border-radius: 12px; padding: 40px 56px; }
+.slide .hv-panel--round { border-radius: 24px; }
+.slide .hv-kpi { margin: 0; font: 400 var(--hv-kpi-size, 96px)/1.05 var(--font-title, 'Vidaloka', serif); color: #fff; }   /* blanc sur olive (contraste 4:1) */
+.slide .hv-kpi--accent { color: var(--accent, #B9782D); }                       /* orange « chiffre à retenir » : fonds CLAIRS seulement (3,6:1 sur blanc, 1,1:1 sur olive) */
+.slide .hv-kpi-label { margin: 0; font: 500 26px/1.3 var(--font-text, 'Work Sans', sans-serif); color: #fff; }
+.slide .hv-points { display: grid; row-gap: 34px; }
+.slide .hv-point { display: grid; grid-template-columns: var(--hv-num-col, 115px) 1fr; align-items: start; color: #fff; }
+.slide .hv-point-num { font: 700 64px/1 var(--font-text, 'Work Sans', sans-serif); color: #fff; }
+.slide .hv-point-text { margin: 0; font: 400 22px/1.4 var(--font-text, 'Work Sans', sans-serif); color: #fff; }
+
+/* Carte blanche arrondie portant un graphique (R1 : à la place de la photo) + zone du graphique (D3 / SVG, sans rognage) */
+.slide .hv-chart-card { position: absolute; box-sizing: border-box; background: #fff; border-radius: 24px;
+  box-shadow: 0 12px 34px rgba(5, 40, 20, .12), 0 2px 6px rgba(5, 40, 20, .06); }
+.slide .chart-zone { position: absolute; box-sizing: border-box; overflow: visible; }
+.slide .chart-zone > svg { display: block; width: 100%; height: 100%; overflow: visible; }
+
+/* Photo arrondie (R1, R2, R3) : rayon 20 (modèle : 14 à 25), image recadrée en « cover » (cadrage : --hv-pos) */
+.slide .hv-photo { position: absolute; box-sizing: border-box; overflow: hidden; border-radius: var(--hv-r, 20px); }
+.slide .hv-photo > img { position: absolute; left: 0; top: 0; width: 100%; height: 100%; display: block; object-fit: cover; object-position: var(--hv-pos, 50% 50%); max-width: none; }
+
+/* Carte vert profond (R4) : rayon 30, titre blanc centré */
+.slide .hv-card { position: absolute; box-sizing: border-box; background: var(--deep, #05602D); color: #fff; border-radius: 30px; padding: 56px 64px; text-align: center; }
+.slide .hv-card .hv-title { color: #fff; }
+.slide .hv-card .hv-text { color: #fff; }
+
+/* Voile olive sur photo plein cadre (R4) : transparent à gauche, olive plein à droite (91 % au milieu) */
+.slide .hv-veil { position: absolute; pointer-events: none; background: linear-gradient(90deg, rgba(100, 139, 51, 0) 0%, rgba(100, 139, 51, .91) 50%, #648B33 100%); }
+.slide .hv-veil--flat { background: rgba(100, 139, 51, .85); }
+.slide .hv-bg-photo { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; overflow: hidden; }
+.slide .hv-bg-photo > img { position: absolute; left: 0; top: 0; width: 100%; height: 100%; display: block; object-fit: cover; max-width: none; }
+
+/* Grille encadrée (R2) : cadre olive 4 px (rayon 18,5), 2 x 2 cellules séparées par des filets olive de 4 px ; cellule = titre + texte centrés. */
+.slide .hv-grid { position: absolute; box-sizing: border-box; background: #fff; border: 4px solid var(--olive, #648B33); border-radius: 18.5px; padding: 68px 66px 68px 82px; }
+.slide .hv-grid-cells { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; width: 100%; height: 100%; }
+.slide .hv-cell { box-sizing: border-box; padding: 0 30px; text-align: center; }
+.slide .hv-cell:nth-child(odd) { border-right: 4px solid var(--olive, #648B33); }
+.slide .hv-cell:nth-child(-n+2) { border-bottom: 4px solid var(--olive, #648B33); }
+.slide .hv-grid--3 .hv-grid-cells { grid-template-columns: 1fr 1fr 1fr; grid-template-rows: 1fr; }           /* variante 3 colonnes (synthèse : trois verres) */
+.slide .hv-grid--3 .hv-cell { border-bottom: 0; border-right: 4px solid var(--olive, #648B33); }
+.slide .hv-grid--3 .hv-cell:last-child { border-right: 0; }
+.slide .hv-rule { position: absolute; background: var(--olive, #648B33); }                                     /* filet : poser width OU height = 4px */
+
+/* Cadre blanc sur fond olive (R5) et fond olive plein (racine de slide) */
+.slide .hv-frame--white { border-color: #fff; }
+.slide.hv-olive-bg { background: var(--olive, #648B33); }

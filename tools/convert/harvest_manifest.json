@@ -1,0 +1,195 @@
+[
+ {
+  "sid": "h23",
+  "file": "h23.html",
+  "canva": 23,
+  "recipe": "R4",
+  "model": "Benefits of Tea",
+  "unreliable": [],
+  "texts": [
+   {
+    "name": "nav-brand",
+    "typo": "ts-nav-brand"
+   },
+   {
+    "name": "nav-link-1",
+    "typo": "ts-nav-link"
+   },
+   {
+    "name": "nav-link-2",
+    "typo": "ts-nav-link-2"
+   },
+   {
+    "name": "card-text-1",
+    "typo": "ts-body"
+   },
+   {
+    "name": "card-text-2",
+    "typo": "ts-body"
+   },
+   {
+    "name": "card-title",
+    "typo": "ts-title"
+   }
+  ]
+ },
+ {
+  "sid": "h24",
+  "file": "h24.html",
+  "canva": 24,
+  "recipe": "R1",
+  "model": "Brewing the Perfect Cup",
+  "unreliable": [
+   [
+    -189.9045795302708,
+    -65.5459680869231,
+    520.1124661471558,
+    574.8244296121663
+   ]
+  ],
+  "texts": [
+   {
+    "name": "nav-brand",
+    "typo": "ts-nav-brand"
+   },
+   {
+    "name": "nav-link-1",
+    "typo": "ts-nav-link"
+   },
+   {
+    "name": "nav-link-2",
+    "typo": "ts-nav-link-2"
+   },
+   {
+    "name": "main-title",
+    "typo": "ts-title"
+   },
+   {
+    "name": "point-1-text",
+    "typo": "ts-body"
+   },
+   {
+    "name": "point-1-num",
+    "typo": "ts-num"
+   },
+   {
+    "name": "point-2-text",
+    "typo": "ts-body"
+   },
+   {
+    "name": "point-2-num",
+    "typo": "ts-num"
+   }
+  ]
+ },
+ {
+  "sid": "h25",
+  "file": "h25.html",
+  "canva": 25,
+  "recipe": "R2",
+  "model": "A Journey in Aroma",
+  "unreliable": [],
+  "texts": [
+   {
+    "name": "nav-brand",
+    "typo": "ts-nav-brand"
+   },
+   {
+    "name": "nav-link-1",
+    "typo": "ts-nav-link"
+   },
+   {
+    "name": "nav-link-2",
+    "typo": "ts-nav-link-2"
+   },
+   {
+    "name": "main-title",
+    "typo": "ts-title"
+   },
+   {
+    "name": "cell-2-text",
+    "typo": "ts-body"
+   },
+   {
+    "name": "cell-2-title",
+    "typo": "ts-item-title"
+   },
+   {
+    "name": "cell-1-text",
+    "typo": "ts-body"
+   },
+   {
+    "name": "cell-1-title",
+    "typo": "ts-item-title"
+   },
+   {
+    "name": "cell-4-text",
+    "typo": "ts-body"
+   },
+   {
+    "name": "cell-4-title",
+    "typo": "ts-item-title"
+   },
+   {
+    "name": "cell-3-text",
+    "typo": "ts-body"
+   },
+   {
+    "name": "cell-3-title",
+    "typo": "ts-item-title"
+   }
+  ]
+ },
+ {
+  "sid": "h27",
+  "file": "h27.html",
+  "canva": 27,
+  "recipe": "R3",
+  "model": "Moments Shared Over Tea",
+  "unreliable": [],
+  "texts": [
+   {
+    "name": "nav-brand",
+    "typo": "ts-nav-brand"
+   },
+   {
+    "name": "nav-link-1",
+    "typo": "ts-nav-link"
+   },
+   {
+    "name": "nav-link-2",
+    "typo": "ts-nav-link-2"
+   },
+   {
+    "name": "main-title",
+    "typo": "ts-title"
+   }
+  ]
+ },
+ {
+  "sid": "h28",
+  "file": "h28.html",
+  "canva": 28,
+  "recipe": "R5",
+  "model": "THANK YOU",
+  "unreliable": [],
+  "texts": [
+   {
+    "name": "nav-brand",
+    "typo": "ts-nav-brand"
+   },
+   {
+    "name": "nav-link-1",
+    "typo": "ts-nav-link"
+   },
+   {
+    "name": "nav-link-2",
+    "typo": "ts-nav-link-2"
+   },
+   {
+    "name": "hero",
+    "typo": "ts-hero"
+   }
+  ]
+ }
+]

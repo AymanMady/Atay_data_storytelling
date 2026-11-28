@@ -1,0 +1,110 @@
+<!doctype html>
+<!--
+  Recette HARVEST R3 — « Moments Shared Over Tea » (Canva 27) — Collage photos.
+  GÉNÉRÉE par tools/convert/harvest.py à partir de tools/reference/pptx_unzipped/ppt/slides/slide27.xml : ne pas éditer à la main.
+  Page AUTONOME 1920 x 1080 (double-clic, file://) ; polices et photos : chemins relatifs vers assets/.
+    ?orig=1  restitue le texte factice d'origine du modèle (comparaison à tools/reference/slides/ref-27.png)
+    ?raw=1   désactive la mise à l'échelle à la fenêtre
+  Les attributs data-anim / data-delay / data-dur / data-loop sont ceux que le moteur (js/core/anim.js) jouerait dans le deck ;
+  ils sont inertes ici (aucun moteur chargé).
+-->
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Recette HARVEST R3 — Moments Shared Over Tea</title>
+<style>
+  @font-face { font-family: 'Vidaloka';  src: url('../../../assets/fonts/vidaloka-regular.woff2') format('woff2');  font-weight: 400; font-display: block; }
+  @font-face { font-family: 'Work Sans'; src: url('../../../assets/fonts/work-sans-regular.woff2') format('woff2'); font-weight: 400; font-display: block; }
+  @font-face { font-family: 'Work Sans'; src: url('../../../assets/fonts/work-sans-medium.woff2') format('woff2');  font-weight: 500; font-display: block; }
+  @font-face { font-family: 'Work Sans'; src: url('../../../assets/fonts/work-sans-bold.woff2') format('woff2');    font-weight: 700; font-display: block; }
+  html, body { margin: 0; padding: 0; background: #0E1A12; overflow: hidden; height: 100%; }
+  #scene { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; transform-origin: 0 0; }
+  .slide { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; overflow: hidden; background: #fff; }
+  .slide, .slide * { -webkit-font-smoothing: antialiased; }
+
+  /* ---- 1. Rôles ---------------------------------------------------------------------------- */
+  .slide .tx { position: absolute; margin: 0; padding: 0; }
+  .slide .tx p { margin: 0; }
+
+  .slide .leaf, .slide .glass, .slide .swirl, .slide .wave {
+    position: absolute; display: block; max-width: none; pointer-events: none;
+    user-select: none; -webkit-user-drag: none;
+  }
+  .slide .block, .slide .frame, .slide .photo, .slide .overlay, .slide .veil, .slide .cover,
+  .slide .chart-slot, .slide .card, .slide .pill, .slide .knob, .slide .tag, .slide .rule {
+    position: absolute; box-sizing: border-box;
+  }
+  .slide .block { background: #648B33; }                       /* bloc olive, un coin très arrondi, collé à un bord */
+  .slide .frame { border: 4px solid #648B33; }                 /* cadre olive des slides « verre » (rayon dans la géométrie) */
+  .slide .photo, .slide .cover, .slide .chart-slot, .slide div.glass { overflow: hidden; }
+  .slide .photo > img, .slide .cover > img, .slide .chart-slot > img, .slide div.glass > img {
+    position: absolute; display: block; max-width: none;       /* image recadrée dans sa fenêtre (fillRect du PPTX) */
+  }
+  .slide .veil, .slide .overlay, .slide .cover { pointer-events: none; }
+  .slide .chart-stack { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; pointer-events: none; }
+  .slide .chart-stack .chart-slot { pointer-events: auto; }
+
+  /* Fondu enchaîné des deux graphiques d'origine (slide the-importations, étape 1 = ajout du café) */
+  .slide .chart-stack .chart-slot-cafe { opacity: 0; }
+  .slide .chart-stack .chart-slot-base, .slide .chart-stack .chart-slot-cafe { transition: opacity 700ms cubic-bezier(.65, 0, .35, 1); }
+  .slide .chart-stack.is-cafe .chart-slot-cafe { opacity: 1; }
+  .slide .chart-stack.is-cafe .chart-slot-base { opacity: 0; }
+  .slide .chart-stack.instant .chart-slot-base, .slide .chart-stack.instant .chart-slot-cafe { transition: none; }
+
+  /* ---- Géométrie et typographie de la recette R3 (px de scène 1920 x 1080) ---- */
+  #slide-h27 .ts-nav-brand { font-family:'Work Sans', sans-serif; font-weight:700; font-size:28px; line-height:39.2px; color:#05602D; text-align:center; }
+  #slide-h27 .nav-brand { left:865.55px; top:42.56px; width:188.89px; margin-top:3.49px; }
+  #slide-h27 .ts-nav-link { font-family:'Work Sans', sans-serif; font-weight:700; font-size:28px; line-height:39.2px; color:#000000; text-align:center; }
+  #slide-h27 .nav-link-1 { left:1439.55px; top:42.57px; width:173.05px; margin-top:3.49px; }
+  #slide-h27 .ts-nav-link-2 { font-family:'Work Sans', sans-serif; font-weight:700; font-size:28px; line-height:39.2px; color:#000000; text-align:right; }
+  #slide-h27 .nav-link-2 { left:1612.61px; top:42.57px; width:199.39px; margin-top:3.49px; }
+  #slide-h27 .ts-title { font-family:'Vidaloka', serif; font-size:116.29px; line-height:130.25px; color:#000000; text-align:right; }
+  #slide-h27 .main-title { left:694.05px; top:197.6px; width:1018.26px; margin-top:-4.2px; }
+  #slide-h27 .photo-bl { left:194.49px; top:487.97px; width:587.32px; height:374.68px; border-radius:21.57px; }
+  #slide-h27 .photo-bl > img { left:0%; top:-120.463%; width:100%; height:234.912%; }
+  #slide-h27 .photo-br { left:817.29px; top:487.97px; width:895.01px; height:374.68px; border-radius:14.15px; }
+  #slide-h27 .photo-br > img { left:0%; top:-29.624%; width:100%; height:159.248%; }
+  #slide-h27 .block-tl { left:112.11px; top:93.94px; width:612.88px; height:230.11px; border-radius:18.5px; }
+  #slide-h27 .photo-tl { left:198.1px; top:190.6px; width:583.71px; height:273.57px; border-radius:21.7px; }
+  #slide-h27 .photo-tl > img { left:0%; top:-109.877%; width:100%; height:319.754%; }
+  #slide-h27 .block-br { left:1529.19px; top:720.2px; width:305.94px; height:230.11px; border-radius:37.07px; }
+</style>
+</head>
+<body>
+<div id="scene">
+<section class="slide" id="slide-h27" data-id="h27" data-recipe="R3" aria-label="Recette HARVEST R3 : Moments Shared Over Tea">
+  <div class="tx ts-nav-brand nav-brand" data-anim="fade" data-delay="100" data-dur="600"><p data-orig="HARVEST">MARQUE</p></div>
+  <div class="tx ts-nav-link nav-link-1" data-anim="fade" data-delay="250" data-dur="600"><p data-orig="About Us">Lien 1</p></div>
+  <div class="tx ts-nav-link-2 nav-link-2" data-anim="fade" data-delay="370" data-dur="600"><p data-orig="Contact Us">Lien 2</p></div>
+  <div class="tx title ts-title main-title" data-anim="rise" data-delay="500" data-dur="800"><p data-orig="Moments Shared Over Tea">Titre de la slide</p></div>
+  <div class="photo photo-bl" data-anim="zoom" data-delay="0" data-dur="900"><img src="../../../assets/img/harvest-glass-tray.jpg" alt="Verre de thé avec sachet sur un plateau en bois" draggable="false"></div>
+  <div class="photo photo-br" data-anim="zoom" data-delay="0" data-dur="900"><img src="../../../assets/img/harvest-tea-tray.jpg" alt="Service à thé vu du dessus : tasses et feuilles de thé" draggable="false"></div>
+  <div class="block block-olive block-tl" data-anim="drop" data-delay="0" data-dur="800"></div>
+  <div class="photo photo-tl" data-anim="zoom" data-delay="0" data-dur="900"><img src="../../../assets/img/harvest-saucer-light.jpg" alt="Tasse de thé sur une soucoupe dans la lumière du matin" draggable="false"></div>
+  <div class="block block-olive block-br" data-anim="right" data-delay="0" data-dur="800"></div>
+</section>
+</div>
+<script>
+(function () {
+  'use strict';
+  var q = new URLSearchParams(location.search);
+  if (q.get('orig') === '1') {
+    document.querySelectorAll('[data-orig]').forEach(function (p) { p.textContent = p.getAttribute('data-orig'); });
+  }
+  var scene = document.getElementById('scene');
+  function fit() {
+    if (q.get('raw') === '1') return;
+    var w = window.innerWidth, h = window.innerHeight, s = Math.min(w / 1920, h / 1080);
+    scene.style.transform = s === 1 ? '' : 'translate(' + ((w - 1920 * s) / 2) + 'px,' + ((h - 1080 * s) / 2) + 'px) scale(' + s + ')';
+  }
+  fit();
+  window.addEventListener('resize', fit);
+  var f = ['400 20px Vidaloka', '400 20px "Work Sans"', '500 20px "Work Sans"', '700 20px "Work Sans"'].map(function (x) { return document.fonts.load(x); });
+  Promise.all(f).then(function () { return document.fonts.ready; })
+    .then(function () { return Promise.all(Array.prototype.map.call(document.images, function (im) { return im.decode ? im.decode().catch(function () {}) : 0; })); })
+    .then(function () { requestAnimationFrame(function () { requestAnimationFrame(function () { document.body.dataset.ready = '1'; }); }); });
+})();
+</script>
+</body>
+</html>

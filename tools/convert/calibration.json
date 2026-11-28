@@ -1,0 +1,188 @@
+{
+ "title": {
+  "hero": [
+   0.0,
+   18.0
+  ],
+  "tag-text": [
+   0.0,
+   3.0
+  ],
+  "by-label": [
+   0.0,
+   0.25
+  ],
+  "by-name": [
+   -0.25,
+   1.0
+  ],
+  "subtitle": [
+   -0.75,
+   4.25
+  ]
+ },
+ "plan": {
+  "plan-title": [
+   5.75,
+   8.75
+  ],
+  "plan-item": [
+   -0.25,
+   4.0
+  ],
+  "plan-item-2": [
+   -0.25,
+   4.0
+  ],
+  "plan-item-3": [
+   -0.25,
+   5.0
+  ]
+ },
+ "verre-1": {
+  "verre-label": [
+   -1.0,
+   8.0
+  ],
+  "verre-question": [
+   -1.0,
+   6.0
+  ]
+ },
+ "histoire-intro": {
+  "hist-title": [
+   -1.0,
+   8.0
+  ]
+ },
+ "histoire-1": {
+  "hist-title": [
+   -1.0,
+   8.0
+  ],
+  "hist-body": [
+   0.0,
+   1.25
+  ]
+ },
+ "histoire-2": {
+  "hist-title": [
+   -1.0,
+   5.0
+  ],
+  "hist-body": [
+   0.0,
+   1.25
+  ]
+ },
+ "histoire-3": {
+  "hist-title": [
+   -0.75,
+   8.0
+  ],
+  "hist-body": [
+   0.0,
+   1.25
+  ]
+ },
+ "histoire-4": {
+  "hist-title": [
+   -1.0,
+   8.0
+  ],
+  "hist-body": [
+   0.25,
+   1.0
+  ]
+ },
+ "histoire-5": {
+  "hist-title": [
+   -0.75,
+   8.0
+  ],
+  "hist-body": [
+   0.0,
+   1.25
+  ]
+ },
+ "the-importations": {
+  "courbe-title": [
+   -1.25,
+   4.5
+  ]
+ },
+ "the-cafe": {
+  "courbe-title": [
+   -1.25,
+   4.25
+  ]
+ },
+ "the-kg-hab": {
+  "haut-title": [
+   -1.0,
+   4.75
+  ]
+ },
+ "sucre-importations": {
+  "haut-title": [
+   -1.25,
+   4.5
+  ]
+ },
+ "verre-2": {
+  "verre-label": [
+   -1.0,
+   8.0
+  ],
+  "verre-question": [
+   -1.0,
+   5.75
+  ]
+ },
+ "fournisseurs": {
+  "duo-title": [
+   -0.5,
+   4.25
+  ]
+ },
+ "prix-2020": {
+  "duo-title": [
+   -0.5,
+   4.25
+  ]
+ },
+ "facture": {
+  "duo-title": [
+   -0.5,
+   4.5
+  ]
+ },
+ "miroir": {
+  "duo-title": [
+   -0.5,
+   4.0
+  ]
+ },
+ "budgets": {
+  "duo-title": [
+   -0.75,
+   4.0
+  ]
+ },
+ "verre-3": {
+  "verre-label": [
+   -1.0,
+   8.0
+  ],
+  "verre-question": [
+   -1.0,
+   5.25
+  ]
+ },
+ "diabete": {
+  "duo-title": [
+   -0.5,
+   4.0
+  ]
+ }
+}

@@ -1,0 +1,109 @@
+<!doctype html>
+<!--
+  Recette HARVEST R4 — « Benefits of Tea » (Canva 23) — Plein cadre photo + carte.
+  GÉNÉRÉE par tools/convert/harvest.py à partir de tools/reference/pptx_unzipped/ppt/slides/slide23.xml : ne pas éditer à la main.
+  Page AUTONOME 1920 x 1080 (double-clic, file://) ; polices et photos : chemins relatifs vers assets/.
+    ?orig=1  restitue le texte factice d'origine du modèle (comparaison à tools/reference/slides/ref-23.png)
+    ?raw=1   désactive la mise à l'échelle à la fenêtre
+  Les attributs data-anim / data-delay / data-dur / data-loop sont ceux que le moteur (js/core/anim.js) jouerait dans le deck ;
+  ils sont inertes ici (aucun moteur chargé).
+-->
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Recette HARVEST R4 — Benefits of Tea</title>
+<style>
+  @font-face { font-family: 'Vidaloka';  src: url('../../../assets/fonts/vidaloka-regular.woff2') format('woff2');  font-weight: 400; font-display: block; }
+  @font-face { font-family: 'Work Sans'; src: url('../../../assets/fonts/work-sans-regular.woff2') format('woff2'); font-weight: 400; font-display: block; }
+  @font-face { font-family: 'Work Sans'; src: url('../../../assets/fonts/work-sans-medium.woff2') format('woff2');  font-weight: 500; font-display: block; }
+  @font-face { font-family: 'Work Sans'; src: url('../../../assets/fonts/work-sans-bold.woff2') format('woff2');    font-weight: 700; font-display: block; }
+  html, body { margin: 0; padding: 0; background: #0E1A12; overflow: hidden; height: 100%; }
+  #scene { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; transform-origin: 0 0; }
+  .slide { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; overflow: hidden; background: #fff; }
+  .slide, .slide * { -webkit-font-smoothing: antialiased; }
+
+  /* ---- 1. Rôles ---------------------------------------------------------------------------- */
+  .slide .tx { position: absolute; margin: 0; padding: 0; }
+  .slide .tx p { margin: 0; }
+
+  .slide .leaf, .slide .glass, .slide .swirl, .slide .wave {
+    position: absolute; display: block; max-width: none; pointer-events: none;
+    user-select: none; -webkit-user-drag: none;
+  }
+  .slide .block, .slide .frame, .slide .photo, .slide .overlay, .slide .veil, .slide .cover,
+  .slide .chart-slot, .slide .card, .slide .pill, .slide .knob, .slide .tag, .slide .rule {
+    position: absolute; box-sizing: border-box;
+  }
+  .slide .block { background: #648B33; }                       /* bloc olive, un coin très arrondi, collé à un bord */
+  .slide .frame { border: 4px solid #648B33; }                 /* cadre olive des slides « verre » (rayon dans la géométrie) */
+  .slide .photo, .slide .cover, .slide .chart-slot, .slide div.glass { overflow: hidden; }
+  .slide .photo > img, .slide .cover > img, .slide .chart-slot > img, .slide div.glass > img {
+    position: absolute; display: block; max-width: none;       /* image recadrée dans sa fenêtre (fillRect du PPTX) */
+  }
+  .slide .veil, .slide .overlay, .slide .cover { pointer-events: none; }
+  .slide .chart-stack { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; pointer-events: none; }
+  .slide .chart-stack .chart-slot { pointer-events: auto; }
+
+  /* Fondu enchaîné des deux graphiques d'origine (slide the-importations, étape 1 = ajout du café) */
+  .slide .chart-stack .chart-slot-cafe { opacity: 0; }
+  .slide .chart-stack .chart-slot-base, .slide .chart-stack .chart-slot-cafe { transition: opacity 700ms cubic-bezier(.65, 0, .35, 1); }
+  .slide .chart-stack.is-cafe .chart-slot-cafe { opacity: 1; }
+  .slide .chart-stack.is-cafe .chart-slot-base { opacity: 0; }
+  .slide .chart-stack.instant .chart-slot-base, .slide .chart-stack.instant .chart-slot-cafe { transition: none; }
+
+  /* ---- Géométrie et typographie de la recette R4 (px de scène 1920 x 1080) ---- */
+  #slide-h23 .bg-photo { left:0px; top:0px; width:1920px; height:1080px; }
+  #slide-h23 .bg-photo > img { left:0%; top:-9.222%; width:100%; height:118.444%; }
+  #slide-h23 .veil-olive { left:108px; top:3.22px; width:1812px; height:1080px; background:linear-gradient(90deg, rgba(100,139,51,0) 0%, rgba(100,139,51,0.91) 50%, #648B33 100%); }
+  #slide-h23 .card-deep { left:1055.66px; top:160.07px; width:680.42px; height:759.87px; border-radius:30px; background:#05602D; }
+  #slide-h23 .ts-nav-brand { font-family:'Work Sans', sans-serif; font-weight:700; font-size:28px; line-height:39.2px; color:#FFFFFF; text-align:center; }
+  #slide-h23 .nav-brand { left:865.55px; top:42.56px; width:188.89px; margin-top:3.49px; }
+  #slide-h23 .ts-nav-link { font-family:'Work Sans', sans-serif; font-weight:700; font-size:28px; line-height:39.2px; color:#FFFFFF; text-align:center; }
+  #slide-h23 .nav-link-1 { left:1439.55px; top:42.57px; width:173.05px; margin-top:3.49px; }
+  #slide-h23 .ts-nav-link-2 { font-family:'Work Sans', sans-serif; font-weight:700; font-size:28px; line-height:39.2px; color:#FFFFFF; text-align:right; }
+  #slide-h23 .nav-link-2 { left:1612.61px; top:42.57px; width:199.39px; margin-top:3.49px; }
+  #slide-h23 .ts-body { font-family:'Work Sans', sans-serif; font-size:16px; line-height:22.39px; color:#FFFFFF; text-align:center; white-space:pre-wrap; }
+  #slide-h23 .card-text-1 { left:1187.22px; top:525.98px; width:417.29px; margin-top:1.99px; }
+  #slide-h23 .card-text-2 { left:1187.22px; top:659.56px; width:417.29px; margin-top:1.99px; }
+  #slide-h23 .ts-title { font-family:'Vidaloka', serif; font-size:116.29px; line-height:130.25px; color:#FFFFFF; text-align:center; }
+  #slide-h23 .card-title { left:1135.69px; top:217.87px; width:523.39px; margin-top:-4.2px; }
+</style>
+</head>
+<body>
+<div id="scene">
+<section class="slide" id="slide-h23" data-id="h23" data-recipe="R4" aria-label="Recette HARVEST R4 : Benefits of Tea">
+  <div class="cover bg-photo" data-anim="fade" data-delay="0" data-dur="1000"><img src="../../../assets/img/harvest-camomile-cup.jpg" alt="Deux mains tiennent une tasse de thé ornée avec une fleur de camomille" draggable="false"></div>
+  <div class="overlay veil-olive" data-anim="wipe-x" data-delay="250" data-dur="1000"></div>
+  <div class="card card-deep" data-anim="pop" data-delay="700" data-dur="700"></div>
+  <div class="tx ts-nav-brand nav-brand" data-anim="fade" data-delay="100" data-dur="600"><p data-orig="HARVEST">MARQUE</p></div>
+  <div class="tx ts-nav-link nav-link-1" data-anim="fade" data-delay="250" data-dur="600"><p data-orig="About Us">Lien 1</p></div>
+  <div class="tx ts-nav-link-2 nav-link-2" data-anim="fade" data-delay="370" data-dur="600"><p data-orig="Contact Us">Lien 2</p></div>
+  <div class="tx body ts-body card-text-1" data-anim="rise" data-delay="950" data-dur="800"><p data-orig="Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco ">Texte neutre à remplacer par le message de la slide : une idée, un chiffre, une phrase courte.</p></div>
+  <div class="tx body ts-body card-text-2" data-anim="rise" data-delay="1100" data-dur="800"><p data-orig="Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. ">Texte neutre à remplacer par le message de la slide : une idée, un chiffre, une phrase courte.</p></div>
+  <div class="tx title ts-title card-title" data-anim="rise" data-delay="500" data-dur="800"><p data-orig="Benefits of Tea">Titre de la slide</p></div>
+</section>
+</div>
+<script>
+(function () {
+  'use strict';
+  var q = new URLSearchParams(location.search);
+  if (q.get('orig') === '1') {
+    document.querySelectorAll('[data-orig]').forEach(function (p) { p.textContent = p.getAttribute('data-orig'); });
+  }
+  var scene = document.getElementById('scene');
+  function fit() {
+    if (q.get('raw') === '1') return;
+    var w = window.innerWidth, h = window.innerHeight, s = Math.min(w / 1920, h / 1080);
+    scene.style.transform = s === 1 ? '' : 'translate(' + ((w - 1920 * s) / 2) + 'px,' + ((h - 1080 * s) / 2) + 'px) scale(' + s + ')';
+  }
+  fit();
+  window.addEventListener('resize', fit);
+  var f = ['400 20px Vidaloka', '400 20px "Work Sans"', '500 20px "Work Sans"', '700 20px "Work Sans"'].map(function (x) { return document.fonts.load(x); });
+  Promise.all(f).then(function () { return document.fonts.ready; })
+    .then(function () { return Promise.all(Array.prototype.map.call(document.images, function (im) { return im.decode ? im.decode().catch(function () {}) : 0; })); })
+    .then(function () { requestAnimationFrame(function () { requestAnimationFrame(function () { document.body.dataset.ready = '1'; }); }); });
+})();
+</script>
+</body>
+</html>

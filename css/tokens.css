@@ -1,0 +1,84 @@
+/* ATAY — tokens : polices, couleurs, échelle de texte, durées, courbes.
+   Source de vérité visuelle : DESIGN.md. Aucune règle de mise en page ici (voir base.css et chrome.css). */
+
+/* ── Polices (issues du PPTX, dans assets/fonts/) ───────────────────────────── */
+@font-face { font-family: 'Vidaloka';  src: url('../assets/fonts/vidaloka-regular.woff2')    format('woff2'); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Work Sans'; src: url('../assets/fonts/work-sans-regular.woff2')   format('woff2'); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Work Sans'; src: url('../assets/fonts/work-sans-medium.woff2')    format('woff2'); font-weight: 500; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Work Sans'; src: url('../assets/fonts/work-sans-bold.woff2')      format('woff2'); font-weight: 700; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Oswald';    src: url('../assets/fonts/oswald-bold.woff2')         format('woff2'); font-weight: 700; font-style: normal; font-display: swap; }
+
+/* Aucune des polices ci-dessus ne contient l'espace fine insécable U+202F (séparateur de milliers français).
+   Micro-police de 1 glyphe (largeur 0,22 em, ~600 octets, intégrée en data-URI) : le rendu des nombres
+   « 24 000 » est identique sur tous les systèmes au lieu de dépendre d'une police de secours. */
+@font-face {
+  font-family: 'ATAY Space';
+  src: url('data:font/ttf;base64,AAEAAAAKAIAAAwAgT1MvMmWk42UAAAEoAAAAYGNtYXAADCCCAAABkAAAADRnbHlmAAAAAAAAAcwAAAABaGVhZC1zVyYAAACsAAAANmhoZWEDhgD9AAAA5AAAACRobXR4AtAAAAAAAYgAAAAIbG9jYQAAAAAAAAHEAAAABm1heHAAAwACAAABCAAAACBuYW1lfQKn0gAAAdAAAABpcG9zdKG1OaUAAAI8AAAALgABAAAAAQAANS4h/V8PPPUAAwPoAAAAAOcuiyMAAAAA5y6LIwAAAAAAAAAAAAAAAwACAAAAAAAAAAEAAAOE/wYAAAH0AAAAAAAAAAEAAAAAAAAAAAAAAAAAAAACAAEAAAACAAAAAAAAAAAAAgAAAAAAAAAAAAAAAAAAAAAAAwFoAZAABQAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACAAAAAAAAAAAAAAAAAAAAAPz8/PwAAIC8gLwOE/wYAAAOEAPoAAAAAAAAAAAAAAAAAAAAgAAAB9AAAANwAAAAAAAIAAAADAAAAFAADAAEAAAAUAAQAIAAAAAQABAABAAAgL///AAAgL///39IAAQAAAAAAAAAAAAAAAAAAAAAAAAAEADYAAQAAAAAAAQAKAAAAAQAAAAAAAgAHAAoAAwABBAkAAQAUABEAAwABBAkAAgAOACVBVEFZIFNwYWNlUmVndWxhcgBBAFQAQQBZACAAUwBwAGEAYwBlAFIAZQBnAHUAbABhAHIAAAAAAgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACAAABAgd1bmkyMDJGAAA=') format('truetype');
+  unicode-range: U+202F;
+  font-display: block;
+}
+
+:root {
+  /* ── Couleurs (DESIGN.md) ─────────────────────────────────────────────────── */
+  --olive: #648B33;            /* blocs, cadres, dégradés */
+  --olive-dark: #4F7227;       /* survol / pressé (interface) */
+  --deep: #05602D;             /* vert profond : cartes foncées, marque */
+  --deep-chart: #086536;       /* vert profond des graphiques (thé) */
+  --black: #000000;            /* titres, textes */
+  --ink-chart: #171717;        /* noir des graphiques */
+  --white: #FFFFFF;
+  --sugar: #6E963D;            /* sucre (graphiques) */
+  --sage: #AFC49A;             /* sauge (contexte) */
+  --beige: #F4F2E8;
+  --accent: #B9782D;           /* orange : « le chiffre à retenir » (un seul par graphique) */
+  --accent-light: #E9D3B5;
+  --axis: #A7A396;             /* axes des graphiques */
+  --grid: #DEDACB;             /* grille des graphiques */
+  --text-soft: #5E5B52;        /* texte secondaire des graphiques */
+  --sand: #CDBF98;             /* sable : café, Algérie… (figures d'origine) */
+  --band: #0E1A12;             /* fond d'écran autour de la scène (bandes) */
+
+  /* ── Polices ──────────────────────────────────────────────────────────────── */
+  --font-title: 'Vidaloka', 'ATAY Space', Georgia, 'Times New Roman', serif;
+  --font-text:  'Work Sans', 'ATAY Space', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --font-plan:  'Oswald', 'ATAY Space', Impact, 'Arial Narrow', sans-serif;
+
+  /* ── Échelle de texte sur la scène 1920×1080 (px de scène ; valeurs du PPTX) ── */
+  --fs-hero: 289px;            /* « ATAY » */
+  --fs-glass-title: 116px;     /* titre de verre */
+  --fs-glass-q: 100px;         /* question de verre */
+  --fs-title: 71px;            /* titre de slide */
+  --fs-body: 39px;             /* texte courant (cartes histoire) */
+  --fs-label: 24px;            /* étiquettes / annotations de graphique */
+  --fs-label-strong: 26px;     /* étiquettes directes fortes */
+  --fs-tick: 22px;             /* graduations */
+  --fs-small: 16px;            /* petits textes */
+
+  /* ── Mouvement (ATAY.anim.tokens reprend les mêmes valeurs) ──────────────── */
+  --tm: 1;                     /* multiplicateur de temps = 1 / ?speed (posé par le moteur) */
+  --ease-out: cubic-bezier(.22, .8, .2, 1);      /* entrées */
+  --ease-in-out: cubic-bezier(.65, 0, .35, 1);   /* transitions */
+  --ease-spring: cubic-bezier(.34, 1.56, .64, 1);/* rebond léger : pastilles, points */
+  --dur-fast: calc(240ms * var(--tm));
+  --dur-base: calc(600ms * var(--tm));
+  --dur-slow: calc(1000ms * var(--tm));
+  --dur-chart: calc(1200ms * var(--tm));
+  --stagger: 90ms;
+
+  /* ── Calques de la scène (z-index) ────────────────────────────────────────── */
+  --z-bg: 0;
+  --z-deco: 10;
+  --z-content: 20;
+  --z-chart: 30;
+  --z-annot: 40;
+  --z-tip: 90;
+
+  /* ── Interface (hors scène) ───────────────────────────────────────────────── */
+  --ui-bg: rgba(255, 255, 255, .9);
+  --ui-border: rgba(100, 139, 51, .55);
+  --ui-shadow: 0 .5em 2em rgba(5, 40, 20, .2), 0 .1em .4em rgba(5, 40, 20, .1);
+  --ui-text: #14301D;
+  --ui-muted: #5D6B5C;
+  --ui-hover: rgba(100, 139, 51, .14);
+  --ui-radius: 1.4em;
+}

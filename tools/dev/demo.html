@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>ATAY — Démo du moteur</title>
+  <meta name="robots" content="noindex">
+  <!-- Démo ISOLÉE du moteur (développement) : 8 slides de démonstration + 1 slide absente (écran « en construction »).
+       Même chargement que index.html, avec demo-order.js à la place de js/order.js et demo-slides.js à la place des slides.
+       Paramètres utiles : ?test (déterministe) · ?fail (une slide plante dans create()) · ?quiz=1 · ?speed=0.3 · ?version=courte · #/demo-chart/2
+       Les polices sont chargées depuis ../../assets (file:// : Chrome les accepte ; Firefox les bloque hors du dossier de la page). -->
+  <link rel="stylesheet" href="../../css/tokens.css">
+  <link rel="stylesheet" href="../../css/base.css">
+  <link rel="stylesheet" href="../../css/chrome.css">
+</head>
+<body>
+  <div id="viewport" role="main" aria-label="Présentation ATAY"><div id="stage"></div></div>
+  <div id="scroller" aria-hidden="true"></div>
+  <div id="chrome"></div>
+  <div id="announcer" class="sr-only" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="../../vendor/d3.v7.9.0.min.js"></script>
+  <script src="demo-order.js"></script>
+  <script src="../../js/core/kit.js"></script>
+  <script src="../../js/core/anim.js"></script>
+  <script src="../../js/core/charts.js"></script>
+  <script src="../../js/core/icons.js"></script>
+  <script src="../../js/core/transitions.js"></script>
+  <script src="../../js/core/quiz.js"></script>
+  <script src="../../js/core/engine.js"></script>
+  <script src="../../js/core/chrome.js"></script>
+  <script src="../../js/core/overview.js"></script>
+  <script src="../../js/core/notes.js"></script>
+  <script src="../../js/core/scroll.js"></script>
+  <script src="../../js/core/print.js"></script>
+  <script src="demo-slides.js"></script>
+  <script src="../../js/core/boot.js"></script>
+</body>
+</html>

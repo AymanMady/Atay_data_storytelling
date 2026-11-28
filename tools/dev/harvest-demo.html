@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>ATAY — Démo du kit HARVEST</title>
+  <meta name="robots" content="noindex">
+  <!-- Démo TEMPORAIRE du kit HARVEST (js/slides/_shared-harvest.js) dans le VRAI moteur, hors du deck réel : les cinq recettes R1-R5
+       (+ variantes « wide » de R1 et « 3 colonnes » de R2) et la navigation ATAY, avec les sections réelles de js/order.js pour que
+       le verre courant et les liens de la nav fonctionnent. Textes = libellés de rôle (aucune donnée inventée) ; le graphique de R1
+       lit data/sucre-importations.js (données réelles). Paramètres : ?test (déterministe) · ?speed=0.3 · #/demo-r2 · ?embed.
+       Capture : node tools/qa/harvest-shots.js (ou deck.open({ url: 'file://…/harvest-demo.html' })). -->
+  <link rel="stylesheet" href="../../css/tokens.css">
+  <link rel="stylesheet" href="../../css/base.css">
+  <link rel="stylesheet" href="../../css/components.css">
+</head>
+<body>
+  <div id="viewport" role="main" aria-label="Démo du kit HARVEST"><div id="stage"></div></div>
+  <div id="scroller" aria-hidden="true"></div>
+  <div id="chrome"></div>
+  <div id="announcer" class="sr-only" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="../../vendor/d3.v7.9.0.min.js"></script>
+  <!-- Ordre de démonstration : mêmes identifiants de sections que js/order.js (verre-1/2/3 et title existent pour la nav). -->
+  <script>
+    (function () {
+      var A = (window.ATAY = window.ATAY || {});
+      A.sections = [
+        { n: 0, label: 'Introduction' },
+        { n: 1, label: 'Le premier verre', q: 'Combien consommons-nous ?' },
+        { n: 2, label: 'Le deuxième verre', q: 'Qui nous fournit et combien cela coûte ?' },
+        { n: 3, label: 'Le troisième verre', q: 'Quel est le véritable impact ?' },
+        { n: 4, label: 'Conclusion' }
+      ];
+      A.order = [
+        { id: 'title',        section: 0, tier: 'core',  kind: 'title',   canva: null },
+        { id: 'demo-r3',      section: 0, tier: 'core',  kind: 'content', canva: null },
+        { id: 'verre-1',      section: 1, tier: 'core',  kind: 'divider', canva: null },
+        { id: 'demo-r1',      section: 1, tier: 'core',  kind: 'content', canva: null },
+        { id: 'demo-r1w',     section: 1, tier: 'core',  kind: 'content', canva: null },
+        { id: 'verre-2',      section: 2, tier: 'core',  kind: 'divider', canva: null },
+        { id: 'demo-r2',      section: 2, tier: 'core',  kind: 'content', canva: null },
+        { id: 'verre-3',      section: 3, tier: 'core',  kind: 'divider', canva: null },
+        { id: 'demo-r2c3',    section: 4, tier: 'core',  kind: 'content', canva: null },
+        { id: 'demo-r4',      section: 4, tier: 'core',  kind: 'content', canva: null },
+        { id: 'demo-r5',      section: 4, tier: 'core',  kind: 'closing', canva: null }
+      ];
+    })();
+  </script>
+  <script src="../../js/core/kit.js"></script>
+  <script src="../../js/core/anim.js"></script>
+  <script src="../../js/core/charts.js"></script>
+  <script src="../../js/core/icons.js"></script>
+  <script src="../../js/core/transitions.js"></script>
+  <script src="../../js/core/quiz.js"></script>
+  <script src="../../js/core/engine.js"></script>
+  <script src="../../data/sucre-importations.js"></script>
+  <script src="../../js/slides/_shared-intro.js"></script>
+  <script src="../../js/slides/_shared-harvest.js"></script>
+  <script src="harvest-demo.js"></script>
+  <script src="../../js/core/boot.js"></script>
+</body>
+</html>

@@ -1,0 +1,22 @@
+<?xml version="1.0"?>
+<!DOCTYPE fontconfig SYSTEM "fonts.dtd">
+<fontconfig>
+  <include ignore_missing="yes">/etc/fonts/fonts.conf</include>
+  <dir>/tmp/claude-1000/-home-mady-Documents-cours-datastory-telling-project-atay-datastory/4af7abf6-5d6b-4a46-9d9c-cb60963bc493/scratchpad/fonts/ttf</dir>
+  <cachedir>/tmp/claude-1000/-home-mady-Documents-cours-datastory-telling-project-atay-datastory/4af7abf6-5d6b-4a46-9d9c-cb60963bc493/scratchpad/fonts/cache</cachedir>
+  <match target="pattern">
+    <test name="family" qual="any"><string>Work Sans Bold</string></test>
+    <edit name="family" mode="assign" binding="strong"><string>Work Sans</string></edit>
+    <edit name="weight" mode="assign" binding="strong"><const>bold</const></edit>
+  </match>
+  <match target="pattern">
+    <test name="family" qual="any"><string>Work Sans Medium</string></test>
+    <edit name="family" mode="assign" binding="strong"><string>Work Sans</string></edit>
+    <edit name="weight" mode="assign" binding="strong"><const>medium</const></edit>
+  </match>
+  <match target="pattern">
+    <test name="family" qual="any"><string>Oswald Bold</string></test>
+    <edit name="family" mode="assign" binding="strong"><string>Oswald</string></edit>
+    <edit name="weight" mode="assign" binding="strong"><const>bold</const></edit>
+  </match>
+</fontconfig>

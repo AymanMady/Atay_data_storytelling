@@ -1,0 +1,294 @@
+/* ATAY — base : scène 1920×1080 mise à l'échelle, calques, slide racine, états des [data-anim], utilitaires, impression.
+   L'interface (HUD, vue d'ensemble, notes…) est dans chrome.css ; les composants de slides dans components.css. */
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html {
+  height: 100%;
+  background: var(--band);
+  scrollbar-width: none;                 /* mode Défiler : le rail de points remplace la barre native */
+}
+html::-webkit-scrollbar { display: none; }
+
+body {
+  margin: 0;
+  min-height: 100%;
+  background: var(--band);
+  color: var(--black);
+  font-family: var(--font-text);
+  font-size: 16px;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  -webkit-tap-highlight-color: transparent;
+  overflow: hidden;                      /* mode Présenter : pas de défilement natif (évite les sauts) */
+  overscroll-behavior: none;
+}
+html.mode-scroll body { overflow-y: auto; overflow-x: hidden; }
+
+/* ── Viewport et scène ──────────────────────────────────────────────────────── */
+/* #viewport remplit la fenêtre ; #stage (1920×1080) est mise à l'échelle par le moteur via 3 variables :
+   --stage-s (échelle), --stage-x / --stage-y (décalage de centrage). Ne jamais mettre will-change sur #stage :
+   le texte serait rastérisé à 1920×1080 puis agrandi (flou). */
+#viewport {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  background: var(--band);
+  z-index: 1;
+}
+#stage {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 1920px;
+  height: 1080px;
+  overflow: hidden;
+  isolation: isolate;
+  background: #fff;
+  transform-origin: 0 0;
+  transform: translate(var(--stage-x, 0px), var(--stage-y, 0px)) scale(var(--stage-s, 1));
+  /* Avant le démarrage du moteur : la scène est invisible (pas de flash de contenu non stylé). */
+  visibility: hidden;
+}
+html.is-started #stage { visibility: visible; }
+
+/* ── Slide racine ───────────────────────────────────────────────────────────── */
+/* Inactive : visibility:hidden (et NON display:none) pour que getBBox / getTotalLength / mesures de texte fonctionnent. */
+.slide {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 1920px;
+  height: 1080px;
+  overflow: hidden;
+  visibility: hidden;
+  background: #fff;
+  color: var(--black);
+  font-family: var(--font-text);
+  font-weight: 400;
+  line-height: 1.25;
+  text-align: left;
+  -webkit-user-select: none;
+  user-select: none;
+}
+.slide.is-active { visibility: visible; }
+.slide.is-leaving { pointer-events: none; }
+.slide svg text { font-family: var(--font-text); }
+.slide :focus-visible { outline: 4px solid var(--olive); outline-offset: 4px; border-radius: 6px; }
+.slide [data-go] { cursor: pointer; }
+.slide img { -webkit-user-drag: none; user-select: none; }
+
+/* ── États des animations déclaratives ──────────────────────────────────────── */
+/* Un élément animé est CACHÉ tant que le moteur ne l'a pas fait entrer (classe .is-in) : aucun flash avant l'entrée.
+   !important : le CSS propre à une slide ne peut pas rendre l'élément visible par erreur avant son tour. */
+.slide :is([data-anim], [data-from], [data-to]):not(.is-in) {
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
+/* Parallaxe : le moteur pose --px / --py (px de scène) ; la propriété « translate » se compose avec « transform ». */
+.slide [data-parallax] { translate: var(--px, 0px) var(--py, 0px); }
+/* Texte « type » : caractères révélés un à un. */
+.slide .atay-ch { display: inline; }
+
+/* ── Utilitaires ────────────────────────────────────────────────────────────── */
+.sr-only {
+  position: absolute !important;
+  width: 1px; height: 1px;
+  margin: -1px; padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+[hidden] { display: none !important; }
+.nowrap { white-space: nowrap; }
+
+/* Défilement : espaceur de hauteur posée par le moteur (mode Défiler uniquement). */
+#scroller { display: none; width: 1px; pointer-events: none; }
+html.mode-scroll #scroller { display: block; }
+
+/* ══ Interface GÉNÉRÉE PAR LE CŒUR (js/core/*.js) ═══════════════════════════════════════════════════════════
+   Le style de tout ce que anim.js, kit.js, transitions.js, quiz.js et engine.js créent vit ICI (pas dans chrome.css) :
+   transitions, info-bulle, confettis, vapeur, écrans d'erreur et « en construction », carte « À votre avis ? ».
+   chrome.css (HUD, vue d'ensemble, notes, aide…) peut les surcharger mais n'a pas à les redéfinir. */
+
+/* ── Mode test (?test) : aucune animation ni transition CSS, pour des captures identiques d'un chargement à l'autre ── */
+html.is-test *, html.is-test *::before, html.is-test *::after {
+  animation: none !important;
+  transition: none !important;
+  scroll-behavior: auto !important;
+  caret-color: transparent !important;
+}
+html.is-embed #chrome, html.is-print #chrome { display: none !important; }
+
+/* Focus programmatique de la slide (accessibilité) : pas de cadre autour de toute la scène. */
+.slide:focus, .slide:focus-visible { outline: none; }
+/* Tactile : le défilement vertical natif reste possible (mode Défiler), le balayage horizontal est géré par le moteur. */
+#viewport { touch-action: pan-y pinch-zoom; }
+/* Indice de clic sur les bords (mode Présenter) */
+#viewport[data-edge="next"] { cursor: e-resize; }
+#viewport[data-edge="prev"] { cursor: w-resize; }
+
+/* ── Transitions entre slides (transitions.js) ──────────────────────────────── */
+.tr-wipe { position: absolute; inset: 0; z-index: 60; pointer-events: none; overflow: hidden; }
+.tr-panel { position: absolute; inset: 0; display: block; }
+.tr-deep { background: var(--deep); }
+.tr-olive { background: var(--olive); }
+.tr-pour { position: absolute; left: 0; top: 0; width: 1920px; height: 1500px; z-index: 60; pointer-events: none; }
+.tr-wave { position: absolute; left: 0; top: 0; display: block; overflow: visible; }
+
+/* ── Info-bulle des graphiques (kit.tooltip) : en px de scène, dans la racine de la slide ── */
+.atay-tip {
+  position: absolute; left: 0; top: 0; z-index: var(--z-tip);
+  max-width: 560px; padding: 14px 22px; border-radius: 16px;
+  background: rgba(255, 255, 255, .97); border: 2px solid var(--olive);
+  box-shadow: 0 10px 30px rgba(5, 40, 20, .22);
+  font: 400 26px/1.3 var(--font-text); color: var(--black);
+  pointer-events: none; opacity: 0; transition: opacity .14s ease;
+}
+.atay-tip.is-on { opacity: 1; }
+.atay-tip b, .atay-tip strong { font-weight: 700; color: var(--deep); }
+
+/* ── Confettis en forme de feuilles et vapeur (anim.confetti / anim.steam) ──── */
+.atay-confetti { position: absolute; left: 0; top: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible; z-index: 5; }
+.atay-leaf { position: absolute; display: block; pointer-events: none; will-change: transform, opacity; }
+.atay-steam { position: absolute; left: 0; top: 0; width: 100%; height: 0; pointer-events: none; overflow: visible; z-index: 3; }
+.atay-wisp { position: absolute; bottom: 0; display: block; border-radius: 50%; opacity: 0; pointer-events: none; }
+
+/* ── Slide en panne : écran d'erreur (create) et pastille (autres phases) ───── */
+.slide-error {
+  position: absolute; inset: 0; z-index: 100; display: flex; flex-direction: column; justify-content: center;
+  padding: 0 200px; background: #fff; color: var(--black);
+}
+.slide-error-kicker { margin: 0 0 16px; font: 700 26px/1.2 var(--font-text); letter-spacing: .14em; text-transform: uppercase; color: var(--accent); }
+.slide-error-title { margin: 0 0 24px; font: 400 71px/1.12 var(--font-title); }
+.slide-error-msg { margin: 0 0 24px; max-width: 1300px; font: 400 34px/1.4 var(--font-text); color: var(--text-soft); }
+.slide-error-detail {
+  margin: 0; padding: 18px 24px; max-width: 1400px; background: var(--beige); border-left: 6px solid var(--accent);
+  font: 400 24px/1.4 ui-monospace, Menlo, Consolas, monospace; white-space: pre-wrap; user-select: text;
+}
+.slide-warn {
+  position: absolute; left: 24px; bottom: 24px; z-index: 100; padding: 10px 20px; border-radius: 14px;
+  background: var(--accent); color: #fff; font: 700 22px/1.3 var(--font-text); box-shadow: 0 6px 18px rgba(0, 0, 0, .25); pointer-events: none;
+}
+
+/* ── Slide absente de js/slides : « Slide en construction » ─────────────────── */
+.slide-ph {
+  position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center;
+  padding: 0 240px; text-align: center; background: var(--beige); overflow: hidden;
+}
+.slide-ph::before {
+  content: ""; position: absolute; left: -120px; top: -120px; width: 480px; height: 480px;
+  background: var(--olive); border-radius: 0 0 80px 0;
+}
+.slide-ph-leaf { position: absolute; right: -50px; bottom: -70px; width: 420px; height: auto; rotate: 24deg; pointer-events: none; }
+.slide-ph-kicker {
+  position: relative; margin: 0 0 28px; padding: 10px 30px; border-radius: 999px;
+  background: var(--deep); color: #fff; font: 700 30px/1.2 var(--font-text); letter-spacing: .06em;
+}
+.slide-ph-title { position: relative; margin: 0 0 20px; max-width: 1400px; font: 400 71px/1.12 var(--font-title); color: var(--black); }
+.slide-ph-sub { position: relative; margin: 0; font: 500 30px/1.3 var(--font-text); color: var(--text-soft); }
+
+/* ── Carte « À votre avis ? » (quiz.js) : hors scène, dimensionnée en px d'écran ── */
+.quiz {
+  position: fixed; inset: 0; z-index: 400; display: flex; padding: 3vmin; overflow-y: auto;
+  font-family: var(--font-text); color: var(--ui-text); opacity: 0; transition: opacity var(--dur-fast) ease;
+}
+.quiz.is-open { opacity: 1; }
+.quiz.is-closing { opacity: 0; pointer-events: none; }
+.quiz-backdrop { position: fixed; inset: 0; background: rgba(14, 26, 18, .66); }
+.quiz-card {
+  position: relative; margin: auto; width: min(1000px, 94vw); padding: 1.5em 1.7em 1.3em;
+  font-size: clamp(15px, min(calc(1.3vw + 4px), calc(2.1vh + 3px)), 27px);   /* lisible une fois projetée, sans dépasser la hauteur */
+  background: #fff; border: 3px solid var(--olive); border-radius: 22px; box-shadow: 0 30px 80px rgba(0, 0, 0, .38);
+  transform: translateY(18px) scale(.98); transition: transform var(--dur-base) var(--ease-out); outline: none;
+}
+.quiz.is-open .quiz-card { transform: none; }
+.quiz-tag { display: inline-flex; align-items: center; gap: .5em; padding: .3em .95em .3em .7em; border-radius: 999px; background: var(--deep); color: #fff; font-weight: 700; font-size: .82em; letter-spacing: .06em; }
+.quiz-tag svg { font-size: 1.25em; }
+.quiz-prompt { margin: .7em 0 .9em; font: 400 1.6em/1.22 var(--font-title); color: var(--black); }
+.quiz-options { display: grid; gap: .55em; }
+.quiz-option {
+  display: flex; align-items: center; gap: .8em; width: 100%; padding: .7em .9em; margin: 0;
+  border: 2px solid var(--grid); border-radius: 14px; background: #fff; color: inherit;
+  font: 500 1.05em/1.3 var(--font-text); text-align: left; cursor: pointer; box-shadow: 0 3px 0 var(--grid);
+  transition: border-color .15s, background .15s, transform .08s, box-shadow .08s;
+}
+.quiz-option:hover:not(:disabled) { border-color: var(--olive); }
+.quiz-option:active:not(:disabled) { transform: translateY(2px); box-shadow: 0 1px 0 var(--grid); }
+.quiz-option:disabled { cursor: default; }
+.quiz-option.is-selected { border-color: var(--olive); background: #EEF4E6; box-shadow: 0 3px 0 var(--olive); }
+.quiz-option.is-right { border-color: var(--deep); background: #E1F0E5; box-shadow: 0 3px 0 var(--deep); }
+.quiz-option.is-wrong { border-color: var(--accent); background: #F7E9D8; box-shadow: 0 3px 0 var(--accent); }
+.quiz-key { flex: 0 0 auto; display: inline-grid; place-items: center; width: 1.9em; height: 1.9em; border-radius: .5em; background: var(--beige); color: var(--text-soft); font-weight: 700; font-size: .9em; }
+.quiz-option.is-right .quiz-key { background: var(--deep); color: #fff; }
+.quiz-option.is-wrong .quiz-key { background: var(--accent); color: #fff; }
+.quiz-text { flex: 1 1 auto; }
+.quiz-mark { flex: 0 0 auto; font-weight: 700; font-size: 1.2em; }
+.quiz-option.is-right .quiz-mark::after { content: "✓"; color: var(--deep); }
+.quiz-option.is-wrong .quiz-mark::after { content: "✕"; color: var(--accent); }
+.quiz-feedback { margin-top: .9em; }
+.quiz-feedback.is-shown { display: flex; align-items: flex-start; gap: .8em; padding: .8em 1em; border-radius: 14px; }
+.quiz-feedback.is-ok { background: #E1F0E5; }
+.quiz-feedback.is-ko { background: #F7E9D8; }
+.quiz-feedback.is-reveal { background: var(--beige); }
+.quiz-fb-ic { flex: 0 0 auto; font-size: 1.5em; line-height: 1; color: var(--deep); }
+.quiz-feedback.is-ko .quiz-fb-ic { color: var(--accent); }
+.quiz-feedback strong { display: block; margin-bottom: .15em; }
+.quiz-feedback p { margin: .25em 0 0; color: var(--ui-muted); line-height: 1.4; }
+.quiz-feedback .quiz-after { color: var(--ui-text); font-weight: 500; }
+.quiz-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .6em; margin-top: 1.1em; }
+.qbtn {
+  display: inline-flex; align-items: center; gap: .6em; min-height: 2.6em; padding: .4em 1.1em; margin: 0;
+  border: 2px solid var(--deep); border-radius: 999px; background: #fff; color: var(--deep);
+  font: 700 1em var(--font-text); cursor: pointer; transition: background .15s, border-color .15s, transform .08s;
+}
+.qbtn:hover:not(:disabled) { background: var(--ui-hover); }
+.qbtn:active:not(:disabled) { transform: translateY(1px); }
+.qbtn:disabled { opacity: .45; cursor: not-allowed; }
+.qbtn-primary { background: var(--deep); color: #fff; }
+.qbtn-primary:hover:not(:disabled) { background: var(--olive-dark); border-color: var(--olive-dark); }
+.qbtn-ghost { border-color: var(--grid); color: var(--ui-muted); font-weight: 500; }
+.qbtn kbd { padding: .1em .5em; border-radius: .4em; background: rgba(0, 0, 0, .08); font: 600 .72em var(--font-text); }
+.qbtn-primary kbd { background: rgba(255, 255, 255, .22); }
+.quiz :focus-visible { outline: 3px solid var(--olive); outline-offset: 3px; }
+
+/* ── Impression / PDF (?print) ──────────────────────────────────────────────── */
+@page { size: 1920px 1080px; margin: 0; }
+
+html.is-print, html.is-print body { height: auto; overflow: visible; background: #fff; }
+html.is-print #viewport { position: static; inset: auto; overflow: visible; background: #fff; }
+html.is-print #stage {
+  position: relative;
+  width: 1920px;
+  height: auto;
+  overflow: visible;
+  transform: none;
+  visibility: visible;
+}
+html.is-print .slide {
+  position: relative;
+  visibility: visible;
+  break-after: page;
+  page-break-after: always;
+  break-inside: avoid;
+}
+html.is-print .slide:last-child { break-after: auto; page-break-after: auto; }
+/* Aperçu à l'écran : réduit pour tenir dans la fenêtre (zoom posé par le moteur) ; à l'impression : taille réelle. */
+@media screen { html.is-print #stage { zoom: var(--print-zoom, 1); } }
+
+@media print {
+  html, body { height: auto !important; overflow: visible !important; background: #fff !important; }
+  #viewport { position: static !important; overflow: visible !important; background: #fff !important; }
+  #stage { position: relative !important; transform: none !important; zoom: 1 !important; width: 1920px !important; height: auto !important; overflow: visible !important; visibility: visible !important; }
+  .slide { position: relative !important; visibility: visible !important; break-after: page; page-break-after: always; break-inside: avoid; }
+  .slide:last-child { break-after: auto; page-break-after: auto; }
+  #chrome, #scroller { display: none !important; }
+  * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}
+
+/* Focus souris : pas d'anneau noir du navigateur sur les marques SVG cliquables (le focus clavier reste visible via :focus-visible). */
+.slide :focus:not(:focus-visible) { outline: none; }

@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>ATAY — Un pays qui carbure au thé et au sucre</title>
+  <meta name="description" content="ATAY : les importations de thé et de sucre de la Mauritanie (2015–2025) racontées en trois verres. Présentation interactive de data storytelling.">
+  <meta name="theme-color" content="#0E1A12">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2305602D'/%3E%3Cpath d='M16 48C16 28 28 16 50 14c0 22-12 34-34 34z' fill='%23648B33'/%3E%3Cpath d='M16 48 36 28' stroke='%23fff' stroke-width='3' stroke-linecap='round' fill='none'/%3E%3C/svg%3E">
+  <!-- Feuilles de style : tokens, base, chrome (interface), components, puis les éventuels autres fichiers de css/.
+       Bloc régénéré par tools/build_index.py (ne pas éditer à la main entre les marqueurs). -->
+  <!-- styles:start -->
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/chrome.css">
+  <link rel="stylesheet" href="css/components.css">
+  <!-- styles:end -->
+</head>
+<body>
+  <noscript>
+    <div style="position:fixed;inset:0;display:grid;place-items:center;padding:24px;background:#0E1A12;color:#fff;font:18px/1.5 system-ui,sans-serif;text-align:center">
+      <div>
+        <h1 style="margin:0 0 12px;font-size:28px">ATAY — Un pays qui carbure au thé et au sucre</h1>
+        <p style="margin:0;opacity:.85">Cette présentation interactive a besoin de JavaScript. Activez-le dans votre navigateur, puis rechargez la page.</p>
+      </div>
+    </div>
+  </noscript>
+
+  <!-- Scène 1920×1080 : mise à l'échelle de la fenêtre par le moteur (bandes #0E1A12 si le ratio diffère). -->
+  <div id="viewport" role="main" aria-label="Présentation ATAY"><div id="stage"></div></div>
+  <!-- Mode Défiler : espaceur dont la hauteur est posée par l'interface (inactif en mode Présenter). -->
+  <div id="scroller" aria-hidden="true"></div>
+  <!-- Interface hors scène (HUD, vue d'ensemble, notes, aide, questions…) : remplie par js/core/chrome.js et consorts. -->
+  <div id="chrome"></div>
+  <!-- Annonces vocales (changement de slide / d'étape). -->
+  <div id="announcer" class="sr-only" aria-live="polite" aria-atomic="true"></div>
+
+  <!-- Scripts classiques, sans module ni réseau (double-clic sur index.html = file://).
+       Ordre : D3 → order → cœur → interface → données → slides partagées → slides → boot.
+       Bloc régénéré par tools/build_index.py (ne pas éditer à la main entre les marqueurs). -->
+  <!-- scripts:start -->
+  <script src="vendor/d3.v7.9.0.min.js"></script>
+  <script src="js/order.js"></script>
+  <script src="js/core/kit.js"></script>
+  <script src="js/core/anim.js"></script>
+  <script src="js/core/charts.js"></script>
+  <script src="js/core/icons.js"></script>
+  <script src="js/core/transitions.js"></script>
+  <script src="js/core/quiz.js"></script>
+  <script src="js/core/engine.js"></script>
+  <script src="js/core/chrome.js"></script>
+  <script src="js/core/overview.js"></script>
+  <script src="js/core/notes.js"></script>
+  <script src="js/core/scroll.js"></script>
+  <script src="js/core/print.js"></script>
+  <script src="data/bilan-sucre.js"></script>
+  <script src="data/budgets.js"></script>
+  <script src="data/concentration.js"></script>
+  <script src="data/conclusion.js"></script>
+  <script src="data/diabete.js"></script>
+  <script src="data/facture.js"></script>
+  <script src="data/fournisseurs.js"></script>
+  <script src="data/menages.js"></script>
+  <script src="data/merci.js"></script>
+  <script src="data/miroir.js"></script>
+  <script src="data/notes.js"></script>
+  <script src="data/par-habitant.js"></script>
+  <script src="data/poids.js"></script>
+  <script src="data/pont.js"></script>
+  <script src="data/pont_notes.js"></script>
+  <script src="data/prix-2020.js"></script>
+  <script src="data/problematique.js"></script>
+  <script src="data/sante.js"></script>
+  <script src="data/simulation.js"></script>
+  <script src="data/sources.js"></script>
+  <script src="data/sucre-importations.js"></script>
+  <script src="data/synthese.js"></script>
+  <script src="data/the-cafe.js"></script>
+  <script src="data/the-importations.js"></script>
+  <script src="data/the-kg-hab.js"></script>
+  <script src="data/thumbs.js"></script>
+  <script src="data/world.js"></script>
+  <script src="js/slides/_shared-cafe-kg.js"></script>
+  <script src="js/slides/_shared-divider.js"></script>
+  <script src="js/slides/_shared-extras-a.js"></script>
+  <script src="js/slides/_shared-extras-c.js"></script>
+  <script src="js/slides/_shared-harvest.js"></script>
+  <script src="js/slides/_shared-histoire.js"></script>
+  <script src="js/slides/_shared-intro.js"></script>
+  <script src="js/slides/_shared-lignes.js"></script>
+  <script src="js/slides/_shared-miroir-budgets.js"></script>
+  <script src="js/slides/_shared-plan-svg.js"></script>
+  <script src="js/slides/_shared-pont.js"></script>
+  <script src="js/slides/_shared-prix-facture.js"></script>
+  <script src="js/slides/01-title.js"></script>
+  <script src="js/slides/02-plan.js"></script>
+  <script src="js/slides/03-problematique.js"></script>
+  <script src="js/slides/05-verre-1.js"></script>
+  <script src="js/slides/06-histoire-intro.js"></script>
+  <script src="js/slides/07-histoire-1.js"></script>
+  <script src="js/slides/08-histoire-2.js"></script>
+  <script src="js/slides/09-histoire-3.js"></script>
+  <script src="js/slides/10-histoire-4.js"></script>
+  <script src="js/slides/11-histoire-5.js"></script>
+  <script src="js/slides/11-pont-histoire.js"></script>
+  <script src="js/slides/12-the-importations.js"></script>
+  <script src="js/slides/13-the-cafe.js"></script>
+  <script src="js/slides/14-pont-sucre.js"></script>
+  <script src="js/slides/14-the-kg-hab.js"></script>
+  <script src="js/slides/15-sucre-importations.js"></script>
+  <script src="js/slides/16-par-habitant.js"></script>
+  <script src="js/slides/17-bilan-sucre.js"></script>
+  <script src="js/slides/18-verre-2.js"></script>
+  <script src="js/slides/19-fournisseurs.js"></script>
+  <script src="js/slides/20-concentration.js"></script>
+  <script src="js/slides/20-pont-prix.js"></script>
+  <script src="js/slides/21-prix-2020.js"></script>
+  <script src="js/slides/22-facture.js"></script>
+  <script src="js/slides/23-miroir.js"></script>
+  <script src="js/slides/24-budgets.js"></script>
+  <script src="js/slides/25-verre-3.js"></script>
+  <script src="js/slides/26-poids.js"></script>
+  <script src="js/slides/27-menages.js"></script>
+  <script src="js/slides/28-pont-personnes.js"></script>
+  <script src="js/slides/28-sante.js"></script>
+  <script src="js/slides/29-diabete.js"></script>
+  <script src="js/slides/30-pont-verres.js"></script>
+  <script src="js/slides/30-simulation.js"></script>
+  <script src="js/slides/31-synthese.js"></script>
+  <script src="js/slides/32-conclusion.js"></script>
+  <script src="js/slides/33-sources.js"></script>
+  <script src="js/slides/34-merci.js"></script>
+  <script src="js/core/boot.js"></script>
+  <!-- scripts:end -->
+</body>
+</html>
